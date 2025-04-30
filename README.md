@@ -1,4 +1,4 @@
-# Cardia_FinalYear_public
+# Cardia: AI-Diabetes-and-Heart-Disease-Management-System
 This is our Sem 7 + Sem 8 Final project.
 
 ---

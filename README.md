@@ -46,8 +46,8 @@ Add relevant images/screenshots of the project here.
 # 🚀 Installation & Setup
 1. Clone the repository:
    ```bash
-   git clone https://github.com/your-username/Cardia-AI-Healthcare.git
-   cd Cardia-AI-Healthcare
+   git clone https://github.com/your-username/Cardia_AI-Diabetes-and-Heart-Disease-Management-System.git
+   cd Cardia_AI-Diabetes-and-Heart-Disease-Management-System
 2. Install dependencies:
    ```bash
    pip install -r requirements.txt

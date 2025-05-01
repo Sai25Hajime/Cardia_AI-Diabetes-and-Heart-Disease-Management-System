@@ -1,5 +1,7 @@
-© CarDia Team, 2025. All rights reserved.  
-No part of this codebase may be copied, modified, or distributed without express permission.
+© CarDia Team, 2025. All rights reserved.
+
+This codebase is proprietary and confidential.  
+No part of this project may be copied, modified, or distributed without the express written permission of the CarDia Team.
 
 # Cardia: AI-Diabetes-and-Heart-Disease-Management-System
 This is our Sem 7 + Sem 8 Final project.

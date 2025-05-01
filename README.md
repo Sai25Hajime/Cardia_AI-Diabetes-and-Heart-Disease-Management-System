@@ -1,3 +1,6 @@
+© CarDia Team, 2025. All rights reserved.  
+No part of this codebase may be copied, modified, or distributed without express permission.
+
 # Cardia: AI-Diabetes-and-Heart-Disease-Management-System
 This is our Sem 7 + Sem 8 Final project.
 

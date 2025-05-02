@@ -64,3 +64,10 @@ Add relevant images/screenshots of the project here.
    ```bash
    http://localhost:5000/
 
+---
+
+## 👩‍💻 Contributors/Collaborators  
+- [Saileen Fernandes (@Sai25Hajime)](https://github.com/Sai25Hajime)
+- [Yohan Mavely (@BlueLightningWizard)](https://github.com/BlueLightningWizard) 
+- [Nadeem Mithawala (@Nadeem-Mithawala)](https://github.com/Nadeem-Mithawala).
+- [Dylan D'Silva (@Dylandsilva7)](https://github.com/Dylandsilva7).

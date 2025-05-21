@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles1.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles9.css') }}">
+
+    <title>AI Assistant Widget :: CarDia</title>
+</head>
+<body>
+
+<!-- Floating Chatbot Widget -->
+<div class="floating-ai-widget" id="chatbot-widget">
+    <div class="chatbot-header">
+        <h3>AI Assistant</h3>
+        <button class="close-btn" onclick="toggleChatbot()">×</button>
+    </div>
+
+    <input type="text" id="symptoms" placeholder="Type your symptoms; separate them with commas..." />
+
+    <button onclick="send_symptoms()">Submit</button>
+
+    <div class="output" id="disease_detected" style = "display:none">
+        <div class="output-title">Possible Diseases:</div>
+        <div id="disease_detected_text">...</div>
+    </div>
+
+    <div class="output" id="remedy_provided" style = "display:none">
+        <div class="output-title">Remedy:</div>
+        <div id="remedy_provided_text">...</div>
+    </div>
+</div>
+
+<!-- JavaScript for Fetch API -->
+<script>
+    async function send_symptoms() {
+        const symptoms = document.getElementById('symptoms').value;
+
+        const disease = document.getElementById('disease_detected')
+        const remedy = document.getElementById('remedy_provided')
+
+        await fetch('/process_symptoms', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({"symptoms": symptoms })
+        })
+        .then(response => response.json())
+        .then(data => {
+
+            disease.style.display = 'block';
+            remedy.style.display = 'block';
+
+            document.getElementById('disease_detected_text').innerText = data.disease_detected;
+            document.getElementById('remedy_provided_text').innerText = data.remedy_provided;
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            document.getElementById('disease_detected_text').innerText = 'Error occured!';
+            document.getElementById('remedy_provided_text').innerText = 'Error occured!';
+        });
+    }
+
+    function toggleChatbot() {
+    const chatbot = document.getElementById('chatbot-widget');
+    if (chatbot.style.display === 'none') {
+        chatbot.style.display = 'block';
+    } 
+    
+    else {
+        chatbot.style.display = 'none';
+    }
+    }
+</script>
+
+</body>
+</html>

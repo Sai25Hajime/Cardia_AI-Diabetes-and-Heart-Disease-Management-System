@@ -1,0 +1,83 @@
+/* Center-align text */
+.center-text {
+    text-align: center;
+}
+
+/* Body Styling */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background-color: #f8f9fa;
+    text-align: center;
+}
+
+/* Container Styling */
+.container {
+    width: 90%;
+    max-width: 900px;
+    margin: 30px auto;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box; /* Ensures padding is included in the width */
+}
+
+/* Ensure equal margin for all children of .container */
+.container > * {
+    margin-left: 15px;  /* Left margin */
+    margin-right: 15px; /* Right margin */
+    box-sizing: border-box; /* Ensures padding and borders are included */
+}
+
+h1 {
+    margin-bottom: 20px;
+}
+
+/* Form Section Styling */
+.form-section {
+    margin-top: 40px; /* Increased top margin */
+    margin-bottom: 40px; /* Increased bottom margin */
+    text-align: left;
+}
+
+/* Form Group Styling */
+.form-group {
+    margin-bottom: 15px;
+}
+
+/* Label Styling */
+label {
+    font-weight: 600;
+}
+
+/* Input and Textarea Styling */
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    font-size: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    margin-top: 5px;
+}
+
+/* Readonly Input Styling */
+.readonly-input {
+    background-color: #e9ecef;
+}
+
+/* Button Styling */
+button {
+    margin-top: 25px;
+    padding: 12px 25px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    background-color: #2d3e50;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #1f2d3a;
+}

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Step 2 :: CarDia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles1.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles3.css') }}">
+    <script src="{{ url_for('static', filename='js/scripts.js') }}" defer></script>
+</head>
+
+<body>
+
+<!-- Header Section -->
+<header class="main-header">
+    <div class="logo-container">
+        <a href="{{ url_for('index') }}">
+            <img src="{{ url_for('static', filename='css/images/logo.png') }}" alt="Healthcare Portal Logo" width="100" height="125">
+        </a>
+        <h1>AI Diabetes and Heart Disease Management System</h1>
+    </div>
+    <nav class="main-nav" aria-label="Main navigation">
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('contact_bp.contact') }}">Contact Us</a>
+
+        {% if 'username' in session and session['role'] == 'doctor' %}
+        <a href="{{ url_for('doctor_dashboard_bp.doctor_dashboard') }}">Doctor Dashboard</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+        {% else %}
+
+            <a href="{{ url_for('doctor_login_bp.doctor_login') }}">Doctor Login</a>
+        {% endif %}
+    </nav>
+</header>
+
+<main class="container">
+    <section class="form-section">
+        <h2 class="form-title">Health Information Form</h2>
+
+        <form action="{{ url_for('dia_predict_bp.dia_step2') }}" method="post" class="details-form">
+
+            <!-- BMI -->
+            <label for="bmi">BMI (kg/m2)</label>
+            <input type="number" id="bmi" name="bmi" step="0.01" required>
+
+            <!-- Urea -->
+            <label for="urea">Urea Level (mg/dl)</label>
+            <input type="number" id="urea" name="urea" step="0.01" required>
+
+           <!-- Creatinine -->
+           <label for="creatinine">Creatinine (mg/dl)</label>
+           <input type="number" id="creatinine" name="creatinine" step="0.01" required>
+
+            <!-- HbA1c Level -->
+            <label for="hba1c">HbA1c Level (%)</label>
+            <input type="number" id="hba1c" name="hba1c" step="0.01" required>
+
+            <!-- Total Cholesterol -->
+            <label for="total_cholesterol">Total Cholesterol (mg/dl)</label>
+            <input type="number" id="total_cholesterol" name="total_cholesterol" step="0.01" required>
+
+            <!-- Triglycerides -->
+            <label for="triglycerides">Triglycerides Level (mg/dl)</label>
+            <input type="number" id="triglycerides" name="triglycerides" step="0.01" required>
+
+            <!-- High Density Cholesterol -->
+            <label for="hd_cholesterol">High-Density Cholesterol (mg/dl)</label>
+            <input type="number" id="hd_cholesterol" name="hd_cholesterol" step="0.01" required>
+
+            <!-- Low Density Cholesterol -->
+            <label for="ld_cholesterol">Low-Density Cholesterol (mg/dl)</label>
+            <input type="number" id="ld_cholesterol" name="ld_cholesterol" step="0.01" required>
+
+            <!-- Very Low Density Cholesterol -->
+            <label for="vld_cholesterol">Very Low-Density Cholesterol (mg/dl)</label>
+            <input type="number" id="vld_cholesterol" name="vld_cholesterol" step="0.01" required>
+
+            <!-- Submit Button -->
+            <div class="button-center">
+                <input type="submit" value="Submit" class="btn submit-btn">
+            </div>
+        </form>
+    </section>
+</main>
+
+<footer class="main-footer">
+    <p>&copy; 2025 CarDia. All Rights Reserved.</p>
+    <p><a>Terms & Conditions</a></p>
+</footer>
+
+{% include 'chatbot.html' %}
+
+</body>
+</html>

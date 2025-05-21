@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Doctor Appointment :: CarDia</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles1.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles6.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="main-header">
+        <div class="logo-container">
+            <a href="{{ url_for('index') }}">
+                <img src="{{ url_for('static', filename='css/images/logo.png') }}" alt="Healthcare Portal Logo" width="100" height="125">
+            </a>
+            <h1>AI Diabetes and Heart Disease Management System</h1>
+        </div>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('contact_bp.contact') }}">Contact Us</a>
+
+            {% if 'username' in session and session['role'] == 'doctor' %}
+            <a href="{{ url_for('doctor_dashboard_bp.doctor_dashboard') }}">Doctor Dashboard</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+
+                <a href="{{ url_for('doctor_login_bp.doctor_login') }}">Doctor Login</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <div class="container">
+        <h1>Book Appointment with Dr. {{ doctor.First_Name }} {{ doctor.Last_Name }}</h1>
+
+        <!-- Doctor Information -->
+        <div class="section">
+            <div class="form-group">
+                <label>Registered ID:</label>
+                <input type="text" class="readonly-input" value="{{ doctor.Regd_ID }}" readonly>
+            </div>
+            <div class="form-group">
+                <label>Email:</label>
+                <input type="text" class="readonly-input" value="{{ doctor.Email_ID or 'N/A' }}" readonly>
+            </div>
+            <div class="form-group">
+                <label>Phone:</label>
+                <input type="text" class="readonly-input" value="{{ doctor.Phone_No }}" readonly>
+            </div>
+            <div class="form-group">
+                <label>Location:</label>
+                <input type="text" class="readonly-input" value="{{ doctor.Location }}, {{ doctor.City }}, {{ doctor.District }}, {{ doctor.State }}" readonly>
+            </div>
+            <div class="form-group">
+                <label>Consultation Days:</label>
+                <input type="text" id="consult_days" class="readonly-input" value="{{ doctor.Consult_Days }}" readonly>
+            </div>
+            <div class="form-group">
+                <label>Working Hours:</label>
+                <input type="text" class="readonly-input" value="{{ doctor.Open_Hour }} - {{ doctor.Close_Hour }}" readonly>
+            </div>
+            <div class="form-group">
+                <label>Consultation Fees (INR):</label>
+                <input type="text" class="readonly-input" value="{{ doctor.Consult_Fees }}" readonly>
+            </div>
+        </div>
+
+        <!-- Map Section -->
+        <div class="section" id="map-container">
+            {{ route_map | safe }}
+        </div>
+
+        <!-- Appointment Booking Form -->
+        <div class="section">
+            <form method="POST" action="{{ url_for('appointment_bp.book_appointment') }}">
+                <input type="hidden" name="doctor_id" value="{{ doctor.Regd_ID }}">
+                <input type="hidden" name="doctor_name" value="{{ doctor.First_Name }} {{ doctor.Middle_Name }} {{ doctor.Last_Name }}">
+
+                <div class="form-group">
+                    <label for="appointment_date">Select Date:</label>
+                    <input type="date" id="appointment_date" name="appointment_date" required>
+                    <div class="message" id="day_check_message"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="appointment_time">Select Time Slot:</label>
+                    <select id="appointment_time" name="appointment_time" required disabled>
+                        <option value="">-- Please select a time --</option>
+                    </select>
+                </div>
+
+                <div style="text-align: center;">
+                    <button type="submit">Book Appointment</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <p>&copy; 2025 CarDia. All Rights Reserved.</p>
+        <p><a>Terms & Conditions</a></p>
+    </footer>
+
+    <!-- JS for Time Slots + Day Validation -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const openHour = "{{ doctor.Open_Hour }}";
+            const closeHour = "{{ doctor.Close_Hour }}";
+            const consultDays = "{{ doctor.Consult_Days }}".split(',').map(day => day.trim().toLowerCase());
+            const dateInput = document.getElementById("appointment_date");
+            const messageDiv = document.getElementById("day_check_message");
+            const timeSelect = document.getElementById("appointment_time");
+
+            dateInput.addEventListener("change", async function () {
+                const selectedDate = new Date(this.value);
+                const isoDate = selectedDate.toISOString().split('T')[0];
+                const selectedDay = selectedDate.toLocaleDateString('en-US', { weekday: 'long' }).toLowerCase();
+
+                if (consultDays.includes(selectedDay)) {
+                    messageDiv.className = "message valid";
+
+                    const doctor_id = "{{ doctor.Regd_ID }}";
+
+                    await fetch("/find_time_slots", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ id: doctor_id, date: isoDate }),
+                    })
+                    .then((res) => res.json())
+                    .then((data) => {
+                        timeSelect.removeAttribute("disabled");
+                        timeSelect.innerHTML = "<option value=''>--Select Slot--</option>";
+
+                        if (data.free.length > 0) {
+                            data.free.forEach((slot) => {
+                                const option = document.createElement("option");
+                                option.value = slot;
+                                option.text = slot;
+                                timeSelect.appendChild(option);
+                            });
+                        } else {
+                            const option = document.createElement("option");
+                            option.text = "No slots available";
+                            timeSelect.appendChild(option);
+                        }
+                    });
+                } else {
+                    timeSelect.setAttribute("disabled", true);
+                    timeSelect.innerHTML = "<option value=''>--Not within consultation days--</option>";
+                    messageDiv.className = "message invalid";
+                }
+            });
+        });
+    </script>
+    
+</body>
+</html>

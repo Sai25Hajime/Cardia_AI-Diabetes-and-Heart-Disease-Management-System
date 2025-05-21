@@ -1,0 +1,83 @@
+/* Align radio buttons at the center */
+.radio-group {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* Smaller size for radio buttons */
+.radio-group input[type="radio"] {
+    width: 15px;
+    height: 15px;
+}
+
+/* Style for the submit button */
+.btn {
+    background-color: #4DB6AC;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.btn:hover {
+    background-color: #00897B;
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(2px);
+}
+
+/* Submit button enhancements */
+.btn.submit-btn {
+    font-size: 18px;
+    padding: 14px 22px;
+    line-height: 1.4;
+    height: 50px;
+}
+
+/* Container to center the submit button */
+.submit-btn-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+/* Add some margin between form sections */
+.form-section {
+    margin-bottom: 20px;
+}
+
+/* Spacing between form fields */
+.details-form label {
+    margin-bottom: 8px;
+    display: block;
+}
+
+.details-form input {
+    margin-bottom: 15px;
+    width: 100%;
+    padding: 6px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.details-form input[type="number"],
+.details-form input[type="text"],
+.details-form input[type="email"],
+.details-form input[type="tel"] {
+    width: 100%;
+}
+
+/* Center the form title */
+.form-title {
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 20px;
+    font-weight: 700;
+}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AJAX Demo - Doctor Slots</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    select {
+      padding: 6px;
+      margin-bottom: 10px;
+    }
+    #slotContainer {
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Select a Doctor</h2>
+
+  <label for="doctorSelect">Doctor:</label>
+  <select id="doctorSelect">
+    <option value="">-- Choose --</option>
+    <option value="1">Dr. Alice</option>
+    <option value="2">Dr. Bob</option>
+  </select>
+
+  <div id="slotContainer"></div>
+
+  <script>
+    // Simulated "AJAX" call using setTimeout
+    function mockFetchSlots(doctorId) {
+      return new Promise((resolve) => {
+        setTimeout(() => {
+          const mockData = {
+            1: ['9:00 AM', '9:30 AM', '10:00 AM'],
+            2: ['2:00 PM', '2:30 PM', '3:00 PM']
+          };
+          resolve({ slots: mockData[doctorId] || [] });
+        }, 500); // Simulate network delay
+      });
+    }
+
+    // Handle doctor selection
+    document.getElementById('doctorSelect').addEventListener('change', async function () {
+      const doctorId = this.value;
+      const container = document.getElementById('slotContainer');
+      container.innerHTML = '';
+
+      if (doctorId) {
+        container.textContent = 'Loading slots...';
+
+        try {
+          const data = await mockFetchSlots(doctorId);
+          container.innerHTML = '';
+
+          if (data.slots.length > 0) {
+            const label = document.createElement('label');
+            label.textContent = 'Available Time Slots:';
+            container.appendChild(label);
+
+            const select = document.createElement('select');
+            select.name = 'time_slot';
+
+            data.slots.forEach(slot => {
+              const option = document.createElement('option');
+              option.value = slot;
+              option.textContent = slot;
+              select.appendChild(option);
+            });
+
+            container.appendChild(select);
+          } else {
+            container.textContent = 'No available slots for this doctor.';
+          }
+        } catch (error) {
+          container.textContent = 'Failed to load time slots.';
+          console.error(error);
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>

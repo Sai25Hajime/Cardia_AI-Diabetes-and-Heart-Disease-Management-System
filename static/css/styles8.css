@@ -1,0 +1,83 @@
+/* --- Checkbox Group for Consultation Days --- */
+.checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px; /* reduced gap for tighter rows */
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 14px;
+}
+
+.checkbox-inline {
+    width: 16px;
+    height: 16px;
+}
+
+/* --- Location Button Centering --- */
+.button-center {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+/* --- Location Button Style --- */
+.location-btn {
+    background-color: #FF9AA2;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.location-btn:hover {
+    background-color: #00897B;
+    transform: translateY(-2px);
+}
+
+.location-btn:active {
+    transform: translateY(2px);
+}
+
+/* --- Terms and Conditions Checkbox Alignment --- */
+.terms-conditions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+.terms-conditions input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+}
+
+.terms-conditions label {
+    margin: 0;
+}
+
+/* --- Submit Button Styling --- */
+.submit-btn {
+    background-color: #28a745;
+    color: white;
+    font-size: 18px;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.submit-btn:hover {
+    background-color: #218838;
+}

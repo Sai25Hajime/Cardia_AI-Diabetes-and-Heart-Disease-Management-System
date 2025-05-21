@@ -1,0 +1,38 @@
+/* Patient Data Summary Page Styles */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.patient-form {
+    margin-bottom: 40px; /* Add vertical space between forms */
+}
+
+h2, h1.page-title {
+    text-align: center;
+    margin-top: 40px;
+    margin-bottom: 20px;
+    font-size: 28px;
+}
+
+.btn-recommend {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold; /* Make button text bold */
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-recommend:hover {
+    background-color: #0056b3;
+}
+
+.recommend-container {
+    text-align: center;
+    margin-top: 30px;
+}

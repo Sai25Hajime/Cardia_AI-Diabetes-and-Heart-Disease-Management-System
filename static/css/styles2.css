@@ -1,0 +1,110 @@
+/* Retained styles for the form */
+.form-section {
+    margin-bottom: 20px;
+}
+
+.details-form label {
+    margin-bottom: 8px;
+    display: block;
+}
+
+.details-form input {
+    margin-bottom: 15px;
+    width: 100%;
+    padding: 6px;  /* Smaller padding for inputs */
+    font-size: 14px;  /* Smaller font size */
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.details-form input[type="number"],
+.details-form input[type="text"],
+.details-form input[type="email"],
+.details-form input[type="tel"] {
+    width: 100%;
+}
+
+/* Retained styles for radio buttons */
+.radio-group {
+    display: flex;
+    justify-content: center;  /* Center-align radio buttons */
+    gap: 15px;  /* Space between radio buttons */
+    margin-bottom: 15px;
+}
+
+.radio-group label {
+    font-size: 16px;
+    display: inline-flex;
+    align-items: center;
+}
+
+.radio-group input[type="radio"] {
+    width: 12px;  /* Smaller radio button size */
+    height: 12px;  /* Smaller radio button size */
+    margin-right: 5px;  /* Space between the radio button and label */
+}
+
+/* Style for buttons */
+.button-center {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.btn, .location-btn {
+    background-color: #4DB6AC;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+/* Make the 'Submit' button slightly bigger */
+.btn.submit-btn {
+    font-size: 18px;
+    padding: 14px 22px;
+}
+
+.btn:hover, .location-btn:hover {
+    background-color: #00897B;
+    transform: translateY(-2px);
+}
+
+.location-btn {
+    background-color: #FF9AA2;
+}
+
+.btn:active, .location-btn:active {
+    transform: translateY(2px);
+}
+
+/* Center the submit button properly */
+.submit-btn {
+    display: inline-block;
+    text-align: center;
+}
+
+/* Make the 'Submit' button slightly bigger and properly align text */
+.btn.submit-btn {
+    font-size: 18px;
+    padding: 14px 22px;
+    display: inline-block;
+    text-align: center;
+    line-height: 1.4; /* Align text vertically within the button */
+    height: 50px; /* Ensure height is sufficient for proper text alignment */
+}
+
+/* Adjust form input spacing */
+.details-form input[type="submit"] {
+    margin-top: 20px;
+}
+
+/* Center the "Enter Your Details" title */
+.form-title {
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 20px;
+    font-weight: 700;
+}

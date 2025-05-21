@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Doctor Recommendations :: CarDia</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles1.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles5.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo-container">
+            <a href="{{ url_for('index') }}">
+                <img src="{{ url_for('static', filename='css/images/logo.png') }}" alt="Healthcare Portal Logo" width="100" height="125">
+            </a>
+            <h1>AI Diabetes and Heart Disease Management System</h1>
+        </div>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('contact_bp.contact') }}">Contact Us</a>
+
+            {% if 'username' in session and session['role'] == 'doctor' %}
+            <a href="{{ url_for('doctor_dashboard_bp.doctor_dashboard') }}">Doctor Dashboard</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+
+                <a href="{{ url_for('doctor_login_bp.doctor_login') }}">Doctor Login</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <h1>Recommended Doctors</h1>
+
+    <!-- Slider Section -->
+    <div class="slider-section">
+        <label for="radius_slider">Select your Proximity Radius (in km):</label>
+        <input type="range" id="radius_slider" name="radius_slider" min="2" max="10" value="2" oninput="sliderValue.textContent = this.value">
+        <span id="sliderValue">2</span>
+    </div>
+
+    <!-- Doctor Recommendations Table -->
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Registration ID</th>
+                    <th>Photo</th>
+                    <th>First Name</th>
+                    <th>Middle Name</th>
+                    <th>Last Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Location</th>
+                    <th>City / Town / Suburb</th>
+                    <th>District</th>
+                    <th>State</th>
+                    <th>Fees</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for doctor in doctors %}
+                <tr>
+                    <td>{{ doctor.Regd_ID }}</td>
+                    <td>
+                        {% if doctor.Photo %}
+                            <img src="/static/{{doctor.Photo}}" alt="Dr.{{ doctor.First_Name }}">
+                        {% else %}
+                            <span>No Photo</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ doctor.First_Name }}</td>
+                    <td>{{ doctor.Middle_Name or '' }}</td>
+                    <td>{{ doctor.Last_Name }}</td>
+                    <td>{{ doctor.Email_ID or 'N/A' }}</td>
+                    <td>{{ doctor.Phone_No }}</td>
+                    <td>{{ doctor.Location }}</td>
+                    <td>{{ doctor.City }}</td>
+                    <td>{{ doctor.District }}</td>
+                    <td>{{ doctor.State }}</td>
+                    <td>{{ doctor.Consult_Fees }}</td>
+                    <td>
+                        <form action="{{ url_for('appointment_bp.make_appointment') }}" method="post">
+                            <input type="hidden" name="doctor_id" value="{{ doctor.Regd_ID }}">
+                            <button type="submit" class="btn-appointment">Make Appointment</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <footer class="main-footer">
+        <p>&copy; 2025 CarDia. All Rights Reserved.</p>
+        <p><a>Terms & Conditions</a></p>
+    </footer>
+
+    <!-- Script for slider functionality -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const slider = document.getElementById("radius_slider");
+
+            slider.addEventListener("input", function() {
+                const radius = this.value;
+                document.getElementById("sliderValue").textContent = radius;
+            });
+
+            slider.addEventListener("change", async function () {
+                const radius = this.value;
+                await fetch("/get_radius", {
+                    method: "POST",
+                    headers: {"Content-Type": "application/json"},
+                    body: JSON.stringify({ radius: radius })
+                })
+                .then((res) => res.json())
+                .then((data) => {
+                    const doctors = data.nearby_doctors;
+                    const tbody = document.querySelector("tbody");
+
+                    // Clear existing rows
+                    tbody.innerHTML = "";
+
+                    if (doctors.length === 0) {
+                        const row = document.createElement("tr");
+                        row.innerHTML = `<td colspan="13">No doctors found in selected radius.</td>`;
+                        tbody.appendChild(row);
+                        return;
+                    }
+
+                    doctors.forEach(doctor => {
+                        const row = document.createElement("tr");
+                        row.innerHTML = `
+                            <td>${doctor.Regd_ID}</td>
+                            <td><img src="/static/${doctor.Photo}" alt="Dr.${doctor.First_Name}"></td>
+                            <td>${doctor.First_Name}</td>
+                            <td>${doctor.Middle_Name || ''}</td>
+                            <td>${doctor.Last_Name}</td>
+                            <td>${doctor.Email_ID || 'N/A'}</td>
+                            <td>${doctor.Phone_No}</td>
+                            <td>${doctor.Location}</td>
+                            <td>${doctor.City}</td>
+                            <td>${doctor.District}</td>
+                            <td>${doctor.State}</td>
+                            <td>${doctor.Consult_Fees}</td>
+                            <td>
+                                <form action="{{ url_for('appointment_bp.make_appointment') }}" method="post" style="display: inline;">
+                                    <input type="hidden" name="doctor_id" value="${doctor.Regd_ID}">
+                                    <button type="submit" class="btn-appointment">Make Appointment</button>
+                                </form>
+                            </td>
+                        `;
+                        tbody.appendChild(row);
+                    });
+                });
+            });
+        });
+    </script>
+
+{% include 'chatbot.html' %}
+</body>
+</html>

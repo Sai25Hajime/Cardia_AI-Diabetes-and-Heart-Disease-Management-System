@@ -1,0 +1,115 @@
+/* Floating AI Widget Styling */
+.floating-ai-widget {
+    position: fixed;
+    bottom: 0px;
+    right: 0px;
+    width: 320px;
+    background-color: var(--header-bg); /* same as header background (white) */
+    color: var(--text);
+    border-radius: 20px;
+    box-shadow: 0 4px 16px rgba(44, 62, 80, 0.15);
+    padding: 1.5em;
+    border: 2px solid var(--accent); /* subtle accent border */
+    z-index: 200;
+    font-family: 'Poppins', sans-serif;
+  }
+  
+  /* Header of chatbot */
+  .chatbot-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1em;
+  }
+  
+  .chatbot-header h3 {
+    margin: 0;
+    font-size: 1.3rem;
+    color: var(--primary-dark);
+  }
+  
+  .close-btn {
+    background: transparent;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--primary-dark);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+  
+  .close-btn:hover {
+    transform: rotate(90deg);
+  }
+  
+  /* Input box */
+  .floating-ai-widget input[type="text"] {
+    display: block;
+    width: calc(100% - 0em); /* Full width inside padding */
+    padding: 0.8em;
+    border-radius: 8px;
+    border: 1px solid var(--secondary);
+    background-color: var(--input-bg);
+    font-size: 0.95rem;
+    margin: 0 auto 1em auto; /* Centered horizontally + bottom margin */
+    box-sizing: border-box;
+    transition: border-color 0.2s ease;
+  }  
+  
+  .floating-ai-widget input[type="text"]:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+  
+  /* Submit button */
+  .floating-ai-widget button:not(.close-btn) {
+    width: 100%;
+    padding: 0.8em;
+    background-color: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+    margin-bottom: 1em;
+  }
+  
+  .floating-ai-widget button:not(.close-btn):hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+  }
+  
+  /* Output Boxes */
+  .output {
+    margin-top: 1em;
+    background: var(--form-bg);
+    padding: 1em;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(44, 62, 80, 0.06);
+  }
+  
+  .output-title {
+    font-weight: 700;
+    margin-bottom: 0.5em;
+    color: var(--primary-dark);
+  }
+  
+  /* Responsive tweaks */
+  @media (max-width: 500px) {
+    .floating-ai-widget {
+      width: 90%;
+      right: 5%;
+      left: 5%;
+      bottom: 20px;
+    }
+  }
+  
+/* Output Text Area Styling */
+#disease_detected_text,
+#remedy_provided_text {
+    max-height: 120px;  /* Adjust this height as needed */
+    overflow-y: auto;
+    white-space: pre-wrap; /* preserve \n newlines nicely */
+    padding-right: 5px; /* space for scrollbar */
+}

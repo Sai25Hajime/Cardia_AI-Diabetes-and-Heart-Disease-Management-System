@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Data Summary</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles1.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1 class="page-title">Patient Data Summary</h1>
+
+        <!-- Personal Information Section -->
+        <form class="patient-form">
+            <h2>Personal Information</h2>
+            <div class="form-group"><label><strong>First Name:</strong></label><input type="text" value="{{ session['first_name'] }}" class="form-control" readonly></div>
+            <div class="form-group"><label><strong>Middle Name:</strong></label><input type="text" value="{{ session['middle_name'] }}" class="form-control" readonly></div>
+            <div class="form-group"><label><strong>Last Name:</strong></label><input type="text" value="{{ session['last_name'] }}" class="form-control" readonly></div>
+            <div class="form-group"><label><strong>Gender:</strong></label><input type="text" value="{{ session['gender'] }}" class="form-control" readonly></div>
+            <div class="form-group"><label><strong>Age:</strong></label><input type="text" value="{{ session['age'] }}" class="form-control" readonly></div>
+        </form>
+
+        <!-- Contact Information Section -->
+        <form class="patient-form">
+            <h2>Contact Information</h2>
+            <div class="form-group"><label><strong>Phone Number:</strong></label><input type="text" value="{{ session['phone'] }}" class="form-control" readonly></div>
+            <div class="form-group"><label><strong>Email Address:</strong></label><input type="text" value="{{ session['email'] }}" class="form-control" readonly></div>
+            <div class="form-group"><label><strong>Location:</strong></label><input type="text" value="{{ session['location'] }}" class="form-control" readonly></div>
+            <div class="form-group"><label><strong>City:</strong></label><input type="text" value="{{ session['city'] }}" class="form-control" readonly></div>
+            <div class="form-group"><label><strong>District:</strong></label><input type="text" value="{{ session['district'] }}" class="form-control" readonly></div>
+            <div class="form-group"><label><strong>State:</strong></label><input type="text" value="{{ session['state'] }}" class="form-control" readonly></div>
+        </form>
+
+        <!-- Health Parameters Section -->
+        <form class="patient-form">
+            <h2>Recent Health Parameters</h2>
+            <div class="form-group"><label><strong>Resting Blood Pressure (mm/Hg):</strong></label><input type="text" value="{{ session['resting_bp'] }}" class="form-control" readonly></div>
+            <div class="form-group"><label><strong>Total Cholesterol (mg/dl):</strong></label><input type="text" value="{{ session['total_cholesterol'] }}" class="form-control" readonly></div>
+            <div class="form-group"><label><strong>Fasting Blood Sugar Level (mg/dl):</strong></label><input type="text" value="{{ session['fasting_sugar'] }}" class="form-control" readonly></div>
+            <div class="form-group"><label><strong>Resting ECG:</strong></label><input type="text" value="{{ session['resting_ecg'] }}" class="form-control" readonly></div>
+            <div class="form-group"><label><strong>ST Slope:</strong></label><input type="text" value="{{ session['st_slope'] }}" class="form-control" readonly></div>
+        </form>
+
+        <!-- Prediction Section -->
+        <form class="patient-form">
+            <h2>Prediction</h2>
+            <div class="form-group"><label><strong>Final Prediction:</strong></label><input type="text" value="{{ session['predict'] }}" class="form-control" readonly></div>
+        </form>
+
+        {% if session['disease'] == 'Heart Disease' %}
+
+            {% if session['predict'] == 'Heart Disease' %}
+            <div class="form-group" style="text-align: center; margin-top: 30px;">
+                <a href="{{ url_for('recommend_doctor_bp.recommend_doctor') }}" class="btn-recommend">Recommended Doctors</a>
+            </div>
+            {% endif %}
+
+        {% endif %}
+    </div>
+</body>
+</html>

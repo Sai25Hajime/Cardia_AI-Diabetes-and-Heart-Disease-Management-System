@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    
+        <script>
+            L_NO_TOUCH = false;
+            L_DISABLE_3D = false;
+        </script>
+    
+    <style>html, body {width: 100%;height: 100%;margin: 0;padding: 0;}</style>
+    <style>#map {position:absolute;top:0;bottom:0;right:0;left:0;}</style>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_c212c7ede9093b4756400145e7862f2c {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+        
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_c212c7ede9093b4756400145e7862f2c" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_c212c7ede9093b4756400145e7862f2c = L.map(
+                "map_c212c7ede9093b4756400145e7862f2c",
+                {
+                    center: [19.20239025, 72.8551254],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 10,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_c212c7ede9093b4756400145e7862f2c);
+
+            
+
+        
+    
+            var tile_layer_d06efb930d175953aef5b2db22fb91ad = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_d06efb930d175953aef5b2db22fb91ad.addTo(map_c212c7ede9093b4756400145e7862f2c);
+        
+    
+            map_c212c7ede9093b4756400145e7862f2c.fitBounds(
+                [[19.1893377, 72.8445513], [19.2154428, 72.8656995]],
+                {}
+            );
+        
+    
+        function geo_json_e2ce770711cdb718def163700276353c_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"fillOpacity": 0.5, "weight": 2};
+            }
+        }
+        function geo_json_e2ce770711cdb718def163700276353c_highlighter(feature) {
+            switch(feature.id) {
+                default:
+                    return {"fillOpacity": 0.75};
+            }
+        }
+        function geo_json_e2ce770711cdb718def163700276353c_pointToLayer(feature, latlng) {
+            var opts = {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3388ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3};
+            
+            let style = geo_json_e2ce770711cdb718def163700276353c_styler(feature)
+            Object.assign(opts, style)
+            
+            return new L.CircleMarker(latlng, opts)
+        }
+
+        function geo_json_e2ce770711cdb718def163700276353c_onEachFeature(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    if(typeof e.target.setStyle === "function"){
+                            geo_json_e2ce770711cdb718def163700276353c.resetStyle(e.target);
+                    }
+                },
+                mouseover: function(e) {
+                    if(typeof e.target.setStyle === "function"){
+                        const highlightStyle = geo_json_e2ce770711cdb718def163700276353c_highlighter(e.target.feature)
+                        e.target.setStyle(highlightStyle);
+                    }
+                },
+            });
+        };
+        var geo_json_e2ce770711cdb718def163700276353c = L.geoJson(null, {
+                onEachFeature: geo_json_e2ce770711cdb718def163700276353c_onEachFeature,
+            
+                style: geo_json_e2ce770711cdb718def163700276353c_styler,
+                pointToLayer: geo_json_e2ce770711cdb718def163700276353c_pointToLayer,
+            ...{
+}
+        });
+
+        function geo_json_e2ce770711cdb718def163700276353c_add (data) {
+            geo_json_e2ce770711cdb718def163700276353c
+                .addData(data);
+        }
+            geo_json_e2ce770711cdb718def163700276353c_add({"bbox": [72.8445513, 19.1893377, 72.8656995, 19.2154428], "features": [{"bbox": [72.8445513, 19.191418, 72.8469568, 19.1919572], "geometry": {"coordinates": [[72.8445513, 19.1919572], [72.8451051, 19.1917769], [72.8459595, 19.1915365], [72.8469568, 19.191418]], "type": "LineString"}, "id": "(3795056245, 627835035, 0)", "properties": {"bridge": null, "highway": "secondary", "lanes": null, "length": 260.69602449076405, "maxspeed": null, "name": "Chunilal Giridharlal Road", "oneway": true, "osmid": "119746766", "ref": null, "reversed": false, "tunnel": null}, "type": "Feature"}, {"bbox": [72.8469568, 19.1914118, 72.8470089, 19.191418], "geometry": {"coordinates": [[72.8469568, 19.191418], [72.8470089, 19.1914118]], "type": "LineString"}, "id": "(627835035, 7398222703, 0)", "properties": {"bridge": null, "highway": "secondary", "lanes": null, "length": 5.5145702269205845, "maxspeed": null, "name": "Chunilal Giridharlal Road", "oneway": true, "osmid": "1253517123", "ref": null, "reversed": false, "tunnel": null}, "type": "Feature"}, {"bbox": [72.847003, 19.1912928, 72.8470089, 19.1914118], "geometry": {"coordinates": [[72.8470089, 19.1914118], [72.8470045, 19.1913293], [72.847003, 19.1912928]], "type": "LineString"}, "id": "(7398222703, 7398222708, 0)", "properties": {"bridge": null, "highway": "primary", "lanes": null, "length": 13.246900388528587, "maxspeed": null, "name": "Swami Vivekanand Road", "oneway": true, "osmid": "1254511817", "ref": null, "reversed": false, "tunnel": null}, "type": "Feature"}, {"bbox": [72.8469747, 19.1908206, 72.847003, 19.1912928], "geometry": {"coordinates": [[72.847003, 19.1912928], [72.847002, 19.1912663], [72.8469967, 19.1911346], [72.8469943, 19.1910762], [72.8469747, 19.1908206]], "type": "LineString"}, "id": "(7398222708, 7398222695, 0)", "properties": {"bridge": null, "highway": "primary", "lanes": null, "length": 52.59808643309661, "maxspeed": null, "name": "Swami Vivekanand Road", "oneway": true, "osmid": "1260615729", "ref": null, "reversed": false, "tunnel": null}, "type": "Feature"}, {"bbox": [72.8468229, 19.1898826, 72.8469747, 19.1908206], "geometry": {"coordinates": [[72.8469747, 19.1908206], [72.84697, 19.1905209], [72.846947, 19.190315], [72.846893, 19.1901053], [72.8468229, 19.1898826]], "type": "LineString"}, "id": "(7398222695, 7398169355, 0)", "properties": {"bridge": "yes", "highway": "secondary", "lanes": null, "length": 106.18245676774411, "maxspeed": null, "name": "Swami Vivekanand Road", "oneway": true, "osmid": "[1103704645, 1103704647, 791373559]", "ref": null, "reversed": false, "tunnel": null}, "type": "Feature"}, {"bbox": [72.8468229, 19.1895107, 72.8484693, 19.1899373], "geometry": {"coordinates": [[72.8468229, 19.1898826], [72.8473398, 19.1898774], [72.8476945, 19.1898748], [72.8480471, 19.189916], [72.8483174, 19.1899373], [72.8484198, 19.1898853], [72.8484529, 19.1898011], [72.8484693, 19.1895107]], "type": "LineString"}, "id": "(7398169355, 1186902566, 0)", "properties": {"bridge": null, "highway": "secondary", "lanes": null, "length": 211.8659072423754, "maxspeed": null, "name": null, "oneway": true, "osmid": "102679202", "ref": null, "reversed": false, "tunnel": null}, "type": "Feature"}, {"bbox": [72.8484693, 19.1893377, 72.8499481, 19.1895107], "geometry": {"coordinates": [[72.8484693, 19.1895107], [72.8485679, 19.1894509], [72.8490375, 19.1893657], [72.8494015, 19.1893377], [72.8499481, 19.1893552]], "type": "LineString"}, "id": "(1186902566, 1361561210, 0)", "properties": {"bridge": null, "highway": "secondary", "lanes": null, "length": 158.31133287555292, "maxspeed": null, "name": "Malad Underpass", "oneway": true, "osmid": "[121716104, 121715803, 102769052]", "ref": null, "reversed": false, "tunnel": "yes"}, "type": "Feature"}, {"bbox": [72.8499481, 19.1893552, 72.8499937, 19.1898351], "geometry": {"coordinates": [[72.8499481, 19.1893552], [72.8499664, 19.1895305], [72.8499937, 19.1898351]], "type": "LineString"}, "id": "(1361561210, 10277477766, 0)", "properties": {"bridge": null, "highway": "secondary", "lanes": null, "length": 53.57815014657318, "maxspeed": null, "name": "Datta Mandir Road", "oneway": false, "osmid": "1123827498", "ref": null, "reversed": true, "tunnel": null}, "type": "Feature"}, {"bbox": [72.8499937, 19.1898351, 72.8500014, 19.1899208], "geometry": {"coordinates": [[72.8499937, 19.1898351], [72.8500014, 19.1899208]], "type": "LineString"}, "id": "(10277477766, 1361563109, 0)", "properties": {"bridge": null, "highway": "secondary", "lanes": null, "length": 9.563665489440318, "maxspeed": null, "name": "Datta Mandir Road", "oneway": false, "osmid": "1263212803", "ref": null, "reversed": true, "tunnel": null}, "type": "Feature"}, {"bbox": [72.8500014, 19.1898658, 72.8511448, 19.1899208], "geometry": {"coordinates": [[72.8500014, 19.1899208], [72.8501706, 19.1899135], [72.8510114, 19.1898732], [72.8510263, 19.1898724], [72.8511448, 19.1898658]], "type": "LineString"}, "id": "(1361563109, 10277477777, 0)", "properties": {"bridge": null, "highway": "secondary", "lanes": null, "length": 120.23213423586859, "maxspeed": null, "name": "Datta Mandir Road", "oneway": true, "osmid": "376183598", "ref": null, "reversed": false, "tunnel": null}, "type": "Feature"}, {"bbox": [72.8511448, 19.1898593, 72.8524213, 19.1902699], "geometry": {"coordinates": [[72.8511448, 19.1898658], [72.8512619, 19.1898593], [72.8513839, 19.1898717], [72.8515973, 19.1899471], [72.8524213, 19.1902699]], "type": "LineString"}, "id": "(10277477777, 10277477775, 0)", "properties": {"bridge": null, "highway": "secondary", "lanes": null, "length": 142.81456630640287, "maxspeed": null, "name": "Datta Mandir Road", "oneway": true, "osmid": "376183598", "ref": null, "reversed": false, "tunnel": null}, "type": "Feature"}, {"bbox": [72.8524213, 19.1902699, 72.8525862, 19.1903052], "geometry": {"coordinates": [[72.8524213, 19.1902699], [72.8525114, 19.1903052], [72.8525862, 19.1902902]], "type": "LineString"}, "id": "(10277477775, 10277477764, 0)", "properties": {"bridge": null, "highway": "secondary", "lanes": null, "length": 18.27415480540315, "maxspeed": null, "name": "Datta Mandir Road", "oneway": true, "osmid": "376183598", "ref": null, "reversed": false, "tunnel": null}, "type": "Feature"}, {"bbox": [72.8525862, 19.1902902, 72.8526931, 19.1903202], "geometry": {"coordinates": [[72.8525862, 19.1902902], [72.8526931, 19.1903202]], "type": "LineString"}, "id": "(10277477764, 1361564502, 0)", "properties": {"bridge": null, "highway": "secondary", "lanes": null, "length": 11.711369752786494, "maxspeed": null, "name": "Datta Mandir Road", "oneway": false, "osmid": "1263212801", "ref": null, "reversed": true, "tunnel": null}, "type": "Feature"}, {"bbox": [72.8526931, 19.1903202, 72.8537265, 19.1909128], "geometry": {"coordinates": [[72.8526931, 19.1903202], [72.8529058, 19.1904046], [72.8531182, 19.1904819], [72.8531384, 19.1904893], [72.8533088, 19.1905716], [72.8535273, 19.1907288], [72.8537265, 19.1909128]], "type": "LineString"}, "id": "(1361564502, 1361564545, 0)", "properties": {"bridge": null, "highway": "secondary", "lanes": null, "length": 128.61365010396298, "maxspeed": null, "name": "Datta Mandir Road", "oneway": false, "osmid": "1123827497", "ref": null, "reversed": true, "tunnel": null}, "type": "Feature"}, {"bbox": [72.8537265, 19.1909128, 72.8539253, 19.1912196], "geometry": {"coordinates": [[72.8537265, 19.1909128], [72.8537699, 19.1910087], [72.8538698, 19.1911418], [72.8539253, 19.1912196]], "type": "LineString"}, "id": "(1361564545, 10277477742, 0)", "properties": {"bridge": "yes", "highway": "secondary", "lanes": null, "length": 40.16917395429352, "maxspeed": null, "name": "Datta Mandir Road", "oneway": false, "osmid": "[1123827497, 1123827495, 376183599]", "ref": null, "reversed": true, "tunnel": null}, "type": "Feature"}, {"bbox": [72.8539253, 19.1912196, 72.8539273, 19.1912946], "geometry": {"coordinates": [[72.8539253, 19.1912196], [72.8539273, 19.1912946]], "type": "LineString"}, "id": "(10277477742, 10277477745, 0)", "properties": {"bridge": null, "highway": "secondary", "lanes": null, "length": 8.34227564669439, "maxspeed": null, "name": "Datta Mandir Road", "oneway": true, "osmid": "1123827494", "ref": null, "reversed": false, "tunnel": null}, "type": "Feature"}, {"bbox": [72.8539273, 19.1912946, 72.8540437, 19.1913756], "geometry": {"coordinates": [[72.8539273, 19.1912946], [72.8540437, 19.1913756]], "type": "LineString"}, "id": "(10277477745, 10925572677, 0)", "properties": {"bridge": null, "highway": "secondary", "lanes": null, "length": 15.183674699680061, "maxspeed": null, "name": "Datta Mandir Road", "oneway": true, "osmid": "1123827494", "ref": null, "reversed": false, "tunnel": null}, "type": "Feature"}, {"bbox": [72.8540437, 19.1913756, 72.8542589, 19.1914763], "geometry": {"coordinates": [[72.8540437, 19.1913756], [72.8540618, 19.1913882], [72.8542589, 19.1914763]], "type": "LineString"}, "id": "(10925572677, 10277477773, 0)", "properties": {"bridge": null, "highway": "secondary", "lanes": null, "length": 25.261062043774356, "maxspeed": null, "name": "Datta Mandir Road", "oneway": true, "osmid": "1123827494", "ref": null, "reversed": false, "tunnel": null}, "type": "Feature"}, {"bbox": [72.8542589, 19.1914763, 72.8543436, 19.1915116], "geometry": {"coordinates": [[72.8542589, 19.1914763], [72.854306, 19.1914974], [72.8543436, 19.1915116]], "type": "LineString"}, "id": "(10277477773, 10925572671, 0)", "properties": {"bridge": null, "highway": "secondary", "lanes": null, "length": 9.727056215909338, "maxspeed": null, "name": "Datta Mandir Road", "oneway": true, "osmid": "1123827494", "ref": null, "reversed": false, "tunnel": null}, "type": "Feature"}, {"bbox": [72.8543436, 19.1915116, 72.8579533, 19.1922127], "geometry": {"coordinates": [[72.8543436, 19.1915116], [72.8544417, 19.1915487], [72.8545066, 19.1915966], [72.8545538, 19.1916935], [72.8546776, 19.1920367], [72.8547248, 19.192108], [72.8547815, 19.1921692], [72.8548699, 19.1922116], [72.8550575, 19.1922127], [72.856761, 19.1922127], [72.85724, 19.1921848], [72.8576234, 19.1920679], [72.8579533, 19.1919563]], "type": "LineString"}, "id": "(10925572671, 10277477759, 0)", "properties": {"bridge": null, "highway": "secondary", "lanes": null, "length": 428.82867075852005, "maxspeed": null, "name": "Datta Mandir Road", "oneway": true, "osmid": "1123827494", "ref": null, "reversed": false, "tunnel": null}, "type": "Feature"}, {"bbox": [72.8579533, 19.1918451, 72.8584051, 19.1919563], "geometry": {"coordinates": [[72.8579533, 19.1919563], [72.8581012, 19.1919174], [72.8581806, 19.191896], [72.8582704, 19.1918758], [72.8584051, 19.1918451]], "type": "LineString"}, "id": "(10277477759, 2251057064, 0)", "properties": {"bridge": null, "highway": "secondary", "lanes": null, "length": 49.03970270036913, "maxspeed": null, "name": "Datta Mandir Road", "oneway": true, "osmid": "1123827494", "ref": null, "reversed": false, "tunnel": null}, "type": "Feature"}, {"bbox": [72.8584051, 19.1918451, 72.8585053, 19.1920542], "geometry": {"coordinates": [[72.8584051, 19.1918451], [72.8585053, 19.1920542]], "type": "LineString"}, "id": "(2251057064, 10613985252, 0)", "properties": {"bridge": null, "highway": "tertiary", "lanes": "1", "length": 25.521115915760166, "maxspeed": null, "name": null, "oneway": true, "osmid": "1296679769", "ref": null, "reversed": false, "tunnel": null}, "type": "Feature"}, {"bbox": [72.8585053, 19.1920542, 72.8594248, 19.1936257], "geometry": {"coordinates": [[72.8585053, 19.1920542], [72.858565, 19.1921788], [72.8589284, 19.1927643], [72.8594248, 19.1936257]], "type": "LineString"}, "id": "(10613985252, 2251057070, 0)", "properties": {"bridge": null, "highway": "tertiary", "lanes": "1", "length": 199.72258544787843, "maxspeed": null, "name": null, "oneway": true, "osmid": "1296679769", "ref": null, "reversed": false, "tunnel": null}, "type": "Feature"}, {"bbox": [72.8594248, 19.1936257, 72.8595311, 19.1936697], "geometry": {"coordinates": [[72.8594248, 19.1936257], [72.8595311, 19.1936697]], "type": "LineString"}, "id": "(2251057070, 2249302243, 0)", "properties": {"bridge": null, "highway": "tertiary", "lanes": "1", "length": 12.188102010162517, "maxspeed": null, "name": null, "oneway": true, "osmid": "1296679769", "ref": null, "reversed": false, "tunnel": null}, "type": "Feature"}, {"bbox": [72.8595311, 19.1936697, 72.8609796, 19.1999462], "geometry": {"coordinates": [[72.8595311, 19.1936697], [72.8596934, 19.1939608], [72.8597233, 19.1940251], [72.8597461, 19.1940741], [72.8598242, 19.1942766], [72.8599042, 19.1945666], [72.8600659, 19.1953543], [72.8602531, 19.196185], [72.8603876, 19.196832], [72.8604828, 19.1973499], [72.8605166, 19.1975339], [72.8606747, 19.1983491], [72.8607892, 19.1989205], [72.8609293, 19.1996751], [72.8609796, 19.1999462]], "type": "LineString"}, "id": "(2249302243, 2249268388, 0)", "properties": {"bridge": null, "highway": "trunk", "lanes": "3", "length": 716.4290109284734, "maxspeed": "65", "name": "Western Express Highway", "oneway": true, "osmid": "215479492", "ref": "NH48", "reversed": false, "tunnel": null}, "type": "Feature"}, {"bbox": [72.8609796, 19.1999462, 72.8627796, 19.2031131], "geometry": {"coordinates": [[72.8609796, 19.1999462], [72.8610537, 19.2002655], [72.8610891, 19.200436], [72.8611739, 19.2007903], [72.861287, 19.2011107], [72.8614309, 19.2014165], [72.8615311, 19.2016373], [72.8617059, 19.2018873], [72.8618601, 19.2021057], [72.8620065, 19.2023096], [72.8621787, 19.2024868], [72.8624794, 19.2028096], [72.8627796, 19.2031131]], "type": "LineString"}, "id": "(2249268388, 2249268415, 0)", "properties": {"bridge": "yes", "highway": "trunk", "lanes": null, "length": 408.1564415352166, "maxspeed": "65", "name": "Western Express Highway", "oneway": true, "osmid": "[1237295098, 215479491]", "ref": "NH48", "reversed": false, "tunnel": null}, "type": "Feature"}, {"bbox": [72.8627796, 19.2031131, 72.8631181, 19.2034748], "geometry": {"coordinates": [[72.8627796, 19.2031131], [72.8631181, 19.2034748]], "type": "LineString"}, "id": "(2249268415, 2251057081, 0)", "properties": {"bridge": null, "highway": "trunk", "lanes": null, "length": 53.67540026468131, "maxspeed": null, "name": "Western Express Highway", "oneway": true, "osmid": "215479375", "ref": "NH48", "reversed": false, "tunnel": null}, "type": "Feature"}, {"bbox": [72.8631181, 19.2034748, 72.8633136, 19.2038319], "geometry": {"coordinates": [[72.8631181, 19.2034748], [72.8631736, 19.2036067], [72.8633136, 19.2038319]], "type": "LineString"}, "id": "(2251057081, 2251057084, 0)", "properties": {"bridge": null, "highway": "trunk_link", "lanes": "1", "length": 44.81966318643848, "maxspeed": null, "name": null, "oneway": true, "osmid": "215628681", "ref": null, "reversed": false, "tunnel": null}, "type": "Feature"}, {"bbox": [72.8633136, 19.2038319, 72.8652617, 19.2058661], "geometry": {"coordinates": [[72.8633136, 19.2038319], [72.8637124, 19.2042197], [72.8644448, 19.204998], [72.8652617, 19.2058661]], "type": "LineString"}, "id": "(2251057084, 10275432944, 0)", "properties": {"bridge": null, "highway": "secondary", "lanes": null, "length": 305.0221861708734, "maxspeed": null, "name": null, "oneway": true, "osmid": "102124315", "ref": null, "reversed": false, "tunnel": null}, "type": "Feature"}, {"bbox": [72.8652617, 19.2058661, 72.8656995, 19.2063266], "geometry": {"coordinates": [[72.8652617, 19.2058661], [72.8656995, 19.2063266]], "type": "LineString"}, "id": "(10275432944, 11033657252, 0)", "properties": {"bridge": null, "highway": "secondary", "lanes": null, "length": 68.81410947179971, "maxspeed": null, "name": null, "oneway": true, "osmid": "102124315", "ref": null, "reversed": false, "tunnel": null}, "type": "Feature"}, {"bbox": [72.8653085, 19.2063266, 72.8656995, 19.2066509], "geometry": {"coordinates": [[72.8656995, 19.2063266], [72.8655254, 19.2064351], [72.8654131, 19.2065268], [72.8653085, 19.2066509]], "type": "LineString"}, "id": "(11033657252, 10257971818, 0)", "properties": {"bridge": null, "highway": "tertiary", "lanes": "2", "length": 55.12985072511766, "maxspeed": null, "name": null, "oneway": false, "osmid": "1204814512", "ref": null, "reversed": true, "tunnel": null}, "type": "Feature"}, {"bbox": [72.8652951, 19.2066509, 72.8653781, 19.2069025], "geometry": {"coordinates": [[72.8653085, 19.2066509], [72.8652951, 19.2067776], [72.8653781, 19.2069025]], "type": "LineString"}, "id": "(10257971818, 1178625408, 0)", "properties": {"bridge": null, "highway": "tertiary", "lanes": "2", "length": 30.554950759381242, "maxspeed": null, "name": null, "oneway": false, "osmid": "1204814512", "ref": null, "reversed": true, "tunnel": null}, "type": "Feature"}, {"bbox": [72.8642333, 19.2069025, 72.8653781, 19.2088334], "geometry": {"coordinates": [[72.8653781, 19.2069025], [72.8652804, 19.2069726], [72.8649576, 19.207224], [72.8645633, 19.2076477], [72.8644567, 19.2078289], [72.8644093, 19.2079096], [72.8643897, 19.207943], [72.8643388, 19.2080923], [72.8643153, 19.2082367], [72.8642933, 19.2083967], [72.8642333, 19.2088334]], "type": "LineString"}, "id": "(1178625408, 1178625417, 0)", "properties": {"bridge": null, "highway": "tertiary", "lanes": "2", "length": 257.68997558389026, "maxspeed": null, "name": null, "oneway": false, "osmid": "1121499766", "ref": null, "reversed": true, "tunnel": null}, "type": "Feature"}, {"bbox": [72.8627493, 19.2088334, 72.8642333, 19.2089212], "geometry": {"coordinates": [[72.8642333, 19.2088334], [72.8627493, 19.2089212]], "type": "LineString"}, "id": "(1178625417, 1178831394, 0)", "properties": {"bridge": null, "highway": "tertiary", "lanes": null, "length": 156.1319809854466, "maxspeed": null, "name": null, "oneway": false, "osmid": "1121499768", "ref": null, "reversed": true, "tunnel": null}, "type": "Feature"}, {"bbox": [72.8627493, 19.2089212, 72.8629694, 19.2104029], "geometry": {"coordinates": [[72.8627493, 19.2089212], [72.8629214, 19.2097005], [72.8629694, 19.2104029]], "type": "LineString"}, "id": "(1178831394, 2222709069, 0)", "properties": {"bridge": null, "highway": "tertiary", "lanes": "2", "length": 166.78447510082827, "maxspeed": null, "name": null, "oneway": false, "osmid": "1121499767", "ref": null, "reversed": false, "tunnel": null}, "type": "Feature"}, {"bbox": [72.8629694, 19.2104029, 72.8633453, 19.2131559], "geometry": {"coordinates": [[72.8629694, 19.2104029], [72.8630575, 19.2115439], [72.8633453, 19.2131559]], "type": "LineString"}, "id": "(2222709069, 245681159, 0)", "properties": {"bridge": null, "highway": "tertiary", "lanes": "2", "length": 308.98642131907974, "maxspeed": null, "name": null, "oneway": false, "osmid": "1121499767", "ref": null, "reversed": false, "tunnel": null}, "type": "Feature"}, {"bbox": [72.8633327, 19.2131559, 72.8633453, 19.2132467], "geometry": {"coordinates": [[72.8633453, 19.2131559], [72.8633327, 19.2132467]], "type": "LineString"}, "id": "(245681159, 9697896117, 0)", "properties": {"bridge": null, "highway": "residential", "lanes": null, "length": 10.182827143487751, "maxspeed": null, "name": null, "oneway": false, "osmid": "1055417441", "ref": null, "reversed": false, "tunnel": null}, "type": "Feature"}, {"bbox": [72.8633327, 19.2132467, 72.8634131, 19.2132517], "geometry": {"coordinates": [[72.8633327, 19.2132467], [72.8633747, 19.2132494], [72.8634131, 19.2132517]], "type": "LineString"}, "id": "(9697896117, 9697896118, 0)", "properties": {"bridge": null, "highway": "tertiary", "lanes": null, "length": 8.460434987873843, "maxspeed": null, "name": null, "oneway": true, "osmid": "1265168795", "ref": null, "reversed": false, "tunnel": null}, "type": "Feature"}, {"bbox": [72.8631638, 19.2132517, 72.8634131, 19.2154428], "geometry": {"coordinates": [[72.8634131, 19.2132517], [72.863273, 19.2140007], [72.8632556, 19.2141626], [72.8632517, 19.2142431], [72.8632149, 19.2147986], [72.8631638, 19.2154428]], "type": "LineString"}, "id": "(9697896118, 2222709441, 0)", "properties": {"bridge": null, "highway": "residential", "lanes": "2", "length": 245.35199079478755, "maxspeed": null, "name": null, "oneway": false, "osmid": "1055417438", "ref": null, "reversed": false, "tunnel": null}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_e2ce770711cdb718def163700276353c.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature=>typeof(feature)=='object' ? JSON.stringify(feature) : feature;
+    let fields = ["osmid", "highway", "lanes", "oneway", "reversed", "length", "name", "bridge", "maxspeed", "ref", "tunnel"];
+    let aliases = ["osmid", "highway", "lanes", "oneway", "reversed", "length", "name", "bridge", "maxspeed", "ref", "tunnel"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_e2ce770711cdb718def163700276353c.addTo(map_c212c7ede9093b4756400145e7862f2c);
+        
+</script>
+</html>

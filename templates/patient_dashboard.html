@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Google Font: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Link to External CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles1.css') }}" />
+
+    <title>Patient Dashboard</title>
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        .dashboard-container {
+            width: 80%;
+            max-width: 1000px;
+            margin: auto;
+            padding: 20px;
+            background: #fff;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+
+        .dashboard-header {
+            background: #007bff;
+            color: white;
+            padding: 20px;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .dashboard-header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .dashboard-content {
+            padding: 20px;
+        }
+
+        .dashboard-card {
+            display: inline-block;
+            width: 30%;
+            padding: 20px;
+            background: #007bff;
+            color: white;
+            border-radius: 8px;
+            margin: 10px;
+            text-decoration: none;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .dashboard-card:hover {
+            background: #0056b3;
+        }
+
+        .logout-btn {
+            display: block;
+            width: 60%;
+            margin: 20px auto;
+            padding: 10px;
+            background-color: #dc3545;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .logout-btn:hover {
+            background-color: #c82333;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <div class="dashboard-header">
+        <h1>Welcome, {{ username }}</h1>
+    </div>
+
+    <!-- Dashboard Main Container -->
+    <div class="dashboard-container">
+        <div class="dashboard-content">
+            <p>Manage your healthcare in one place!</p>
+
+            <!-- Dashboard Feature Links -->
+            <a href="#" class="dashboard-card">Book Appointments</a>
+            <a href="#" class="dashboard-card">View Medical Records</a>
+            <a href="#" class="dashboard-card">Prescriptions</a>
+            <a href="#" class="dashboard-card">Consult with Doctors</a>
+            <a href="#" class="dashboard-card">Health Reports</a>
+        </div>
+
+        <!-- Logout Button -->
+        <a href="/logout" class="logout-btn">Logout</a>
+    </div>
+
+</body>
+</html>

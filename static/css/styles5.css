@@ -1,0 +1,96 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background-color: #f8f9fa;
+    text-align: center;
+}
+
+h1 {
+    margin-top: 10px;
+    font-size: 28px;
+    color: #333;
+}
+
+/* Slider section styling */
+.slider-section {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+input[type="range"] {
+    width: 60%;
+    max-width: 400px;
+}
+
+#sliderValue {
+    font-weight: bold;
+}
+
+/* Table styling */
+.table-container {
+    width: 95%;
+    margin: 20px auto;
+    overflow-x: auto;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+th, td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+    font-size: 14px;
+}
+
+th {
+    background-color: #2d3e50;
+    color: white;
+}
+
+tr:hover {
+    background-color: #f2f2f2;
+}
+
+td img {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+td span {
+    font-size: 12px;
+    color: #777;
+}
+
+.btn-appointment {
+    padding: 6px 12px;
+    font-size: 13px;
+    background-color: #007BFF;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-appointment:hover {
+    background-color: #0056b3;
+}
+
+td form {
+    background-color: transparent;
+    display: inline;
+    border: none;
+    padding: 0;
+}

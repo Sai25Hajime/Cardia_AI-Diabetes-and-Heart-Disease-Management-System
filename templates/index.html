@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+    
+<head>
+    <meta charset="UTF-8">
+    <title>Home :: CarDia</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles1.css') }}" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Header Section -->
+    <header class="main-header">
+        <div class="logo-container">
+            <a href="{{ url_for('index') }}">
+                <img src="{{ url_for('static', filename='css/images/logo.png') }}" alt="Healthcare Portal Logo" width="100" height="125">
+            </a>
+            <h1>AI Diabetes and Heart Disease Management System</h1>
+        </div>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('contact_bp.contact') }}">Contact Us</a>
+
+            {% if 'username' in session and session['role'] == 'doctor' %}
+            <a href="{{ url_for('doctor_dashboard_bp.doctor_dashboard') }}">Doctor Dashboard</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+
+                <a href="{{ url_for('doctor_login_bp.doctor_login') }}">Doctor Login</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <section class="hero">
+        {% if message != '' %}
+            <h2>Welcome to CarDia, {{message}}!</h2>
+
+        {% elif message == '' %}
+            <h2>Welcome to CarDia!</h2>
+        
+        {% endif %}
+    </section>
+
+    <main class="container">
+        <section class="services">
+            <h2>Our Services</h2>
+            <p>Comprehensive healthcare management: doctor registrations, patient appointments, and more.</p>
+            <div class="service-buttons">
+                <a href="{{ url_for('doctor_register_bp.doctor_register') }}" class="btn">Register as a Doctor</a>
+                <a href="{{ url_for('dia_predict_bp.dia_step1') }}" class="btn">Diabetes Prediction</a>
+                <a href="{{ url_for('heart_predict_bp.heart_step1') }}" class="btn">Heart Disease Prediction</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2025 CarDia. All Rights Reserved.</p>
+        <p><a>Terms & Conditions</a></p>
+    </footer>
+
+    {% include 'chatbot.html' %}
+</body>
+</html>

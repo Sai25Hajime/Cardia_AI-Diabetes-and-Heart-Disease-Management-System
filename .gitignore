@@ -1,0 +1,4 @@
+*.log
+
+/Env_Need
+/__pycache__

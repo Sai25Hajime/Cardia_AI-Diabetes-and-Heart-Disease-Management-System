@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Doctor Login :: CarDia</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles1.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body style = "margin: 0 0 0; text-align: center">
+
+    <header class="main-header">
+        <div class="logo-container">
+            <a href="{{ url_for('index') }}">
+                <img src="{{ url_for('static', filename='css/images/logo.png') }}" alt="Healthcare Portal Logo" width="100" height="125">
+            </a>
+            <h1>AI Diabetes and Heart Disease Management System</h1>
+        </div>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('contact_bp.contact') }}">Contact Us</a>
+
+            {% if 'username' in session and session['role'] == 'doctor' %}
+            <a href="{{ url_for('doctor_dashboard_bp.doctor_dashboard') }}">Doctor Dashboard</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+
+                <a href="{{ url_for('doctor_login_bp.doctor_login') }}">Doctor Login</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h2> Doctor Login </h2>
+    </section>
+
+    <form action="{{ url_for('doctor_login_bp.doctor_login') }}" method="post">
+        <label for="regd_id">Registration ID: <input type="text" id="regd_id" name="regd_id" required></label><br>
+        <label for="password">Password: <input type="password" id="password" name="password" required></label><br>
+        <input type="submit" value="Login">
+    </form>
+
+    <footer class="main-footer">
+        <p>&copy; 2025 CarDia. All Rights Reserved.</p>
+        <p><a>Terms & Conditions</a></p>
+    </footer>
+
+    {% include 'chatbot.html' %}
+
+</body>
+</html>

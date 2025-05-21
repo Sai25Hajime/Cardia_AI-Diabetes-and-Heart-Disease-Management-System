@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Step 2 :: CarDia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles1.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles3.css') }}">
+    <script src="{{ url_for('static', filename='js/scripts.js') }}" defer></script>
+</head>
+
+<body>
+
+<!-- Header Section -->
+<header class="main-header">
+    <div class="logo-container">
+        <a href="{{ url_for('index') }}">
+            <img src="{{ url_for('static', filename='css/images/logo.png') }}" alt="Healthcare Portal Logo" width="100" height="125">
+        </a>
+        <h1>AI Diabetes and Heart Disease Management System</h1>
+    </div>
+    <nav class="main-nav" aria-label="Main navigation">
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('contact_bp.contact') }}">Contact Us</a>
+
+        {% if 'username' in session and session['role'] == 'doctor' %}
+        <a href="{{ url_for('doctor_dashboard_bp.doctor_dashboard') }}">Doctor Dashboard</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+        {% else %}
+
+            <a href="{{ url_for('doctor_login_bp.doctor_login') }}">Doctor Login</a>
+        {% endif %}
+    </nav>
+</header>
+
+<main class="container">
+    <section class="form-section">
+        <h2 class="form-title">Heart Health Information Form</h2>
+
+        <form action="{{ url_for('heart_predict_bp.heart_step2') }}" method="post" class="details-form">
+
+            <!-- Recent Chest Pain Type -->
+            <label>Chest Pain Type</label>
+            <div class="radio-group">
+                <label><input type="radio" name="chest_pain" value="Typical Angina" required> Typical </label>
+                <label><input type="radio" name="chest_pain" value="Atypical Angina" required> Atypical </label>
+                <label><input type="radio" name="chest_pain" value="Non-Anginal" required> Non-Anginal </label>
+                <label><input type="radio" name="chest_pain" value="Asymptomatic" required> Asymptomatic </label>
+            </div>
+
+            <!-- Recent Resting Blood Pressure -->
+            <label for="resting_bp">Resting Blood Pressure (mm/Hg)</label>
+            <input type="number" id="resting_bp" name="resting_bp" step="1" required>
+
+            <!-- Recent Total Cholesterol -->
+            <label for="total_cholesterol">Total Cholesterol (mg/dl)</label>
+            <input type="number" id="total_cholesterol" name="total_cholesterol" step="1" required>
+
+            <!-- Recent Fasting Blood Sugar Level -->
+            <label for="fasting_sugar">Fasting Blood Sugar Level (mg/dl)</label>
+            <input type="number" id="fasting_sugar" name="fasting_sugar" step="1" required>
+
+            <!-- Recent Resting ECG -->
+            <label>Resting ECG</label>
+            <div class="radio-group">
+                <label><input type="radio" name="resting_ecg" value="Normal" required> Normal</label>
+                <label><input type="radio" name="resting_ecg" value="ST" required> ST</label>
+                <label><input type="radio" name="resting_ecg" value="LVH" required> LVH</label>
+            </div>
+
+            <!-- Recent Max Heart Rate -->
+            <label for="max_heart_rate">Maximum Heart Rate (bpm):</label>
+            <input type="number" id="max_heart_rate" name="max_heart_rate" step="1" required>
+
+            <!-- Recent Exercise-Induced Angina ECG -->
+            <label>Exercise-Induced Angina?</label>
+            <div class="radio-group">
+                <label><input type="radio" name="exer_angina" value="Yes" required> Yes </label>
+                <label><input type="radio" name="exer_angina" value="No" required> No </label>
+            </div>
+
+            <!-- Old Peak -->
+            <label for="old_peak">Old Peak (depression):</label>
+            <input type="number" id="old_peak" name="old_peak" step="0.1" required>
+
+            <!-- Recent ST Slope -->
+            <label>Recent ST Slope:</label>
+            <div class="radio-group">
+                <label><input type="radio" name="st_slope" value="Flat" required> Flat</label>
+                <label><input type="radio" name="st_slope" value="Up" required> Upsloping</label>
+                <label><input type="radio" name="st_slope" value="Down" required> Downsloping</label>
+            </div>
+
+            <!-- Number of Major Vessels Colored in Fluroscopy -->
+            <label>Number of Major Blood Vessels:</label>
+            <div class="radio-group">
+                <label><input type="radio" name="blood_vessel" value="0" required> 0 </label>
+                <label><input type="radio" name="blood_vessel" value="1" required> 1 </label>
+                <label><input type="radio" name="blood_vessel" value="2" required> 2 </label>
+                <label><input type="radio" name="blood_vessel" value="3" required> 3 </label>
+            </div>
+
+            <!-- Thalasemmia -->
+            <label>Thalasemmia:</label>
+            <div class="radio-group">
+                <label><input type="radio" name="thalasemmia" value="None" required> None </label>
+                <label><input type="radio" name="thalasemmia" value="Normal" required> Normal </label>
+                <label><input type="radio" name="thalasemmia" value="Fixed Defect" required> Fixed Defect </label>
+                <label><input type="radio" name="thalasemmia" value="Reversible Defect" required> Reversible Defect </label>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="button-center">
+                <input type="submit" value="Submit" class="btn submit-btn">
+            </div>
+        </form>
+    </section>
+</main>
+
+<footer class="main-footer">
+    <p>&copy; 2025 CarDia. All Rights Reserved.</p>
+    <p><a>Terms & Conditions</a></p>
+</footer>
+
+{% include 'chatbot.html' %}
+
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Doctor Registration :: CarDia</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles1.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles2.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles8.css') }}">
+
+    <script>
+        function getLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function (position) {
+                    document.getElementById('latitude').value = position.coords.latitude;
+                    document.getElementById('longitude').value = position.coords.longitude;
+                }, function (error) {
+                    alert("Unable to retrieve location: " + error.message);
+                });
+            } else {
+                alert("Geolocation is not supported by this browser.");
+            }
+        }
+    </script>
+</head>
+
+<body>
+
+<!-- Header Section -->
+<header class="main-header">
+    <div class="logo-container">
+        <a href="{{ url_for('index') }}">
+            <img src="{{ url_for('static', filename='css/images/logo.png') }}" alt="Healthcare Portal Logo" width="100" height="125">
+        </a>
+        <h1>AI Diabetes and Heart Disease Management System</h1>
+    </div>
+    <nav class="main-nav" aria-label="Main navigation">
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('contact_bp.contact') }}">Contact Us</a>
+
+        {% if 'username' in session and session['role'] == 'doctor' %}
+        <a href="{{ url_for('doctor_dashboard_bp.doctor_dashboard') }}">Doctor Dashboard</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+        {% else %}
+        <a href="{{ url_for('doctor_login_bp.doctor_login') }}">Doctor Login</a>
+        {% endif %}
+    </nav>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+    <h2>Doctor Registration</h2>
+</section>
+
+<main class="container">
+    <section class="form-section">
+        <form method="post" action="/doctor_register" enctype="multipart/form-data" class="details-form">
+
+            <!-- Personal Information -->
+            <label for="regd-id">Registration ID:</label>
+            <input id="regd-id" name="regd-id" type="number" required>
+
+            <label for="first-name">First Name:</label>
+            <input id="first-name" name="first-name" type="text" required>
+
+            <label for="middle-name">Middle Name:</label>
+            <input id="middle-name" name="middle-name" type="text">
+
+            <label for="last-name">Last Name:</label>
+            <input id="last-name" name="last-name" type="text" required>
+
+            <label>Gender:</label>
+            <div class="radio-group">
+                <label><input type="radio" name="gender" value="Male" required> Male</label>
+                <label><input type="radio" name="gender" value="Female" required> Female</label>
+            </div>
+
+            <label for="email">Email:</label>
+            <input id="email" name="email" type="email">
+
+            <label for="phone">Phone Number:</label>
+            <input id="phone" name="phone" type="tel" required>
+
+            <!-- Location Information -->
+            <label for="location">Location:</label>
+            <input id="location" name="location" type="text" required>
+
+            <label for="city">City/Town/Suburb:</label>
+            <input id="city" name="city" type="text" required>
+
+            <label for="district">District:</label>
+            <input id="district" name="district" type="text" required>
+
+            <label for="state">State:</label>
+            <input id="state" name="state" type="text" required>
+
+            <div class="button-center">
+                <button type="button" class="location-btn" onclick="getLocation()">Get Location</button>
+            </div>
+
+            <label for="latitude">Latitude:</label>
+            <input id="latitude" name="latitude" type="text" readonly>
+
+            <label for="longitude">Longitude:</label>
+            <input id="longitude" name="longitude" type="text" readonly>
+
+            <label for="photo">Upload Photo:</label>
+            <input id="photo" name="photo" type="file" accept="image/jpeg" required>
+
+            <!-- Professional Information -->
+            <label for="specialization">Specialization:</label>
+            <select id="specialization" name="specialization" required>
+                <option value="">Select</option>
+                <option value="Cardiologist">Cardiologist</option>
+                <option value="Diabetologist">Diabetologist</option>
+            </select>
+
+            <label for="opening-time">Opening Time:</label>
+            <input id="opening-time" name="opening-time" type="time" required>
+
+            <label for="closing-time">Closing Time:</label>
+            <input id="closing-time" name="closing-time" type="time" required>
+
+            <label for="consult-fees">Consultation Fees:</label>
+            <input id="consult-fees" name="consult-fees" type="number" required>
+
+            <label>Available Consultation Days:</label>
+            <div class="checkbox-group">
+                <label class="checkbox-label">
+                    <input class="checkbox-inline" type="checkbox" name="consult-days" value="Monday"> Monday
+                </label>
+                <label class="checkbox-label">
+                    <input class="checkbox-inline" type="checkbox" name="consult-days" value="Tuesday"> Tuesday
+                </label>
+                <label class="checkbox-label">
+                    <input class="checkbox-inline" type="checkbox" name="consult-days" value="Wednesday"> Wednesday
+                </label>
+                <label class="checkbox-label">
+                    <input class="checkbox-inline" type="checkbox" name="consult-days" value="Thursday"> Thursday
+                </label>
+                <label class="checkbox-label">
+                    <input class="checkbox-inline" type="checkbox" name="consult-days" value="Friday"> Friday
+                </label>
+                <label class="checkbox-label">
+                    <input class="checkbox-inline" type="checkbox" name="consult-days" value="Saturday"> Saturday
+                </label>
+                <label class="checkbox-label">
+                    <input class="checkbox-inline" type="checkbox" name="consult-days" value="Sunday"> Sunday
+                </label>
+            </div>
+
+            <!-- Login Credentials -->
+            <label for="password">Password:</label>
+            <input id="password" name="password" type="password" required>
+
+            <!-- Terms and Conditions -->
+            <div class="terms-conditions">
+                <input id="terms-and-conditions" type="checkbox" required name="terms-and-conditions">
+                <label for="terms-and-conditions">I accept the <a href="#">Terms and Conditions</a></label>
+            </div>
+
+            <div class="button-center">
+                <input type="submit" value="Register" class="btn submit-btn">
+            </div>
+        </form>
+    </section>
+</main>
+
+<!-- Footer -->
+<footer class="main-footer">
+    <p>&copy; 2025 CarDia. All Rights Reserved.</p>
+    <p><a>Terms & Conditions</a></p>
+</footer>
+
+{% include 'chatbot.html' %}
+
+</body>
+</html>

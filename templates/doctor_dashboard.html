@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Doctor Dashboard :: CarDia</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles1.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles5.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Header Section -->
+    <header class="main-header">
+        <div class="logo-container">
+            <a href="{{ url_for('index') }}">
+                <img src="{{ url_for('static', filename='css/images/logo.png') }}" alt="Healthcare Portal Logo" width="100" height="125">
+            </a>
+            <h1>AI Diabetes and Heart Disease Management System</h1>
+        </div>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('contact_bp.contact') }}">Contact Us</a>
+
+            {% if 'username' in session and session['role'] == 'doctor' %}
+            <a href="{{ url_for('doctor_dashboard_bp.doctor_dashboard') }}">Doctor Dashboard</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+            <a href="{{ url_for('doctor_login_bp.doctor_login') }}">Doctor Login</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h2>Doctor Dashboard</h2>
+    </section>
+
+    <!-- Appointments Table -->
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Appointment ID</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Full Name</th>
+                    <th>Age</th>
+                    <th>Gender</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Location</th>
+                    <th>City / Town / Suburb</th>
+                    <th>District</th>
+                    <th>Report Details</th>
+                    <th>Prediction</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for appointment in appointments %}
+                <tr>
+                    <td>{{ appointment.Appoint_ID }}</td>
+                    <td>{{ appointment.Date }}</td>
+                    <td>{{ appointment.Time }}</td>
+                    <td>{{ appointment.First_Name }} {{ appointment.Middle_Name or '' }} {{ appointment.Last_Name }}</td>
+                    <td>{{ appointment.Age }}</td>
+                    <td>{{ appointment.Gender }}</td>
+                    <td>{{ appointment.Email_ID }}</td>
+                    <td>{{ appointment.Phone_No }}</td>
+                    <td>{{ appointment.Location }}</td>
+                    <td>{{ appointment.City }}</td>
+                    <td>{{ appointment.District }}</td>
+                    <td>{{ appointment.Report_Details.replace('\n', '<br>') | safe }}</td>
+                    <td>{{ appointment.Prediction }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Appointment Details :: CarDia</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Fonts and Styles -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles1.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles7.css') }}">
+</head>
+
+<body>
+
+    <!-- Header Section -->
+    <header class="main-header">
+        <div class="logo-container">
+            <a href="{{ url_for('index') }}">
+                <img src="{{ url_for('static', filename='css/images/logo.png') }}" alt="Healthcare Portal Logo" width="100" height="125">
+            </a>
+            <h1>AI Diabetes and Heart Disease Management System</h1>
+        </div>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('contact_bp.contact') }}">Contact Us</a>
+
+            {% if 'username' in session and session['role'] == 'doctor' %}
+            <a href="{{ url_for('doctor_dashboard_bp.doctor_dashboard') }}">Doctor Dashboard</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+
+                <a href="{{ url_for('doctor_login_bp.doctor_login') }}">Doctor Login</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <!-- Print Button -->
+    <div class="center-text" style="margin: 20px;">
+        <button onclick="window.print()">Print Appointment Summary</button>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container" id="pdf-content">
+        <h1>Appointment Confirmation</h1>
+
+        <!-- Patient Details Section -->
+        <div class="form-section">
+            <h2 class="center-text">Patient Details</h2>
+
+            <div class="form-group">
+                <label>Full Name:</label>
+                <input class="readonly-input" type="text" value="{{ session['first_name'] }} {{ session['middle_name'] }} {{ session['last_name'] }}" readonly>
+            </div>
+            <div class="form-group">
+                <label>Email:</label>
+                <input class="readonly-input" type="text" value="{{ session['email'] }}" readonly>
+            </div>
+            <div class="form-group">
+                <label>Phone:</label>
+                <input class="readonly-input" type="text" value="{{ session['phone'] }}" readonly>
+            </div>
+            <div class="form-group">
+                <label>Location:</label>
+                <input class="readonly-input" type="text" value="{{ session['location'] }}, {{ session['city'] }}, {{ session['district'] }}, {{ session['state'] }}" readonly>
+            </div>
+        </div>
+
+        <!-- Medical Conditions Section -->
+        <div class="form-section">
+            <h2 class="center-text">Medical Conditions</h2>
+
+            {% if session['disease'] == 'Diabetes' %}
+            <h2>Health History</h2>
+
+            <div class="form-group">
+                <label><strong>BMI (kg/m²)</strong></label>
+                <input type="text" value="{{ session['bmi'] }}" class="form-control" readonly>
+            </div>
+            <div class="form-group">
+                <label><strong>Urea Level (mg/dl)</strong></label>
+                <input type="text" value="{{ session['urea'] }}" class="form-control" readonly>
+            </div>
+            <div class="form-group">
+                <label><strong>Creatinine Level (mg/dl)</strong></label>
+                <input type="text" value="{{ session['creatinine'] }}" class="form-control" readonly>
+            </div>
+            <div class="form-group">
+                <label><strong>HbA1c Level (%)</strong></label>
+                <input type="text" value="{{ session['hba1c'] }}" class="form-control" readonly>
+            </div>
+            <div class="form-group">
+                <label><strong>Triglycerides Level (mg/dl)</strong></label>
+                <input type="text" value="{{ session['triglycerides'] }}" class="form-control" readonly>
+            </div>
+            <div class="form-group">
+                <label><strong>Total Cholesterol (mg/dl)</strong></label>
+                <input type="text" value="{{ session['total_cholesterol'] }}" class="form-control" readonly>
+            </div>
+            <div class="form-group">
+                <label><strong>High-Density Cholesterol (mg/dl)</strong></label>
+                <input type="text" value="{{ session['hd_cholesterol'] }}" class="form-control" readonly>
+            </div>
+            <div class="form-group">
+                <label><strong>Low-Density Cholesterol (mg/dl)</strong></label>
+                <input type="text" value="{{ session['ld_cholesterol'] }}" class="form-control" readonly>
+            </div>
+            <div class="form-group">
+                <label><strong>Very Low-Density Cholesterol (mg/dl)</strong></label>
+                <input type="text" value="{{ session['vld_cholesterol'] }}" class="form-control" readonly>
+            </div>
+
+            {% elif session['disease'] == 'Heart Disease' %}
+            <h2>Health History</h2>
+
+            <div class="form-group">
+                <label>Chest Pain Type:</label>
+                <input class="readonly-input" type="text" value="{{ session['chest_pain'] }}" readonly>
+            </div>
+            
+            <div class="form-group">
+                <label>Resting Blood Pressure (mm/Hg):</label>
+                <input class="readonly-input" type="text" value="{{ session['resting_bp'] }}" readonly>
+            </div>
+            
+            <div class="form-group">
+                <label>Total Cholesterol (mg/dl):</label>
+                <input class="readonly-input" type="text" value="{{ session['total_cholesterol'] }}" readonly>
+            </div>
+            
+            <div class="form-group">
+                <label>Fasting Blood Sugar > 120 mg/dl:</label>
+                <input class="readonly-input" type="text" value="{{ 'Yes' if session['fasting_sugar'] > 120 else 'No' }}" readonly>
+            </div>
+            
+            <div class="form-group">
+                <label>Resting ECG:</label>
+                <input class="readonly-input" type="text" value="{{ session['resting_ecg'] }}" readonly>
+            </div>
+            
+            <div class="form-group">
+                <label>Maximum Heart Rate (bpm):</label>
+                <input class="readonly-input" type="text" value="{{ session['max_heart_rate'] }}" readonly>
+            </div>
+            
+            <div class="form-group">
+                <label>Exercise-Induced Angina:</label>
+                <input class="readonly-input" type="text" value="{{ session['exer_angina'] }}" readonly>
+            </div>
+            
+            <div class="form-group">
+                <label>Old Peak (Depression):</label>
+                <input class="readonly-input" type="text" value="{{ session['old_peak'] }}" readonly>
+            </div>
+            
+            <div class="form-group">
+                <label>ST Slope:</label>
+                <input class="readonly-input" type="text" value="{{ session['st_slope'] }}" readonly>
+            </div>
+            
+            <div class="form-group">
+                <label>Major Blood Vessels Colored:</label>
+                <input class="readonly-input" type="text" value="{{ session['blood_vessel'] }}" readonly>
+            </div>
+            
+            <div class="form-group">
+                <label>Thalasemmia:</label>
+                <input class="readonly-input" type="text" value="{{ session['thalasemmia'] }}" readonly>
+            </div>
+            
+            {% endif %}
+        </div>
+
+        <!-- Appointment Details Section -->
+        <div class="form-section">
+            <h2 class="center-text">Appointment Details</h2>
+
+            <div class="form-group">
+                <label>Doctor:</label>
+                <input class="readonly-input" type="text" value="{{ session['doctor_name'] }}" readonly>
+            </div>
+            <div class="form-group">
+                <label>Appointment Date:</label>
+                <input class="readonly-input" type="text" value="{{ session['appointment_date'] }}" readonly>
+            </div>
+            <div class="form-group">
+                <label>Appointment Time:</label>
+                <input class="readonly-input" type="text" value="{{ session['appointment_time'] }}" readonly>
+            </div>
+        </div>
+
+        <!-- Prediction Section -->
+        <div class="form-section">
+            <h2 class="center-text">Prediction Summary</h2>
+
+            <div class="form-group">
+                <label>Final Prediction:</label>
+                <input class="readonly-input" type="text" value="{{ session['predict'] }}" readonly>
+            </div>
+        </div>
+
+    </div>
+
+    <footer class="main-footer">
+        <p>&copy; 2025 CarDia. All Rights Reserved.</p>
+        <p><a>Terms & Conditions</a></p>
+    </footer>
+
+</body>
+</html>

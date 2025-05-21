@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Step 1 :: CarDia</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles1.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles2.css') }}">
+
+    <script>
+        function getLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function (position) {
+                    document.getElementById('latitude').value = position.coords.latitude;
+                    document.getElementById('longitude').value = position.coords.longitude;
+                }, function (error) {
+                    alert("Unable to retrieve location: " + error.message);
+                });
+            } else {
+                alert("Geolocation is not supported by this browser.");
+            }
+        }
+    </script>
+</head>
+<body>
+
+<!-- Header Section -->
+<header class="main-header">
+    <div class="logo-container">
+        <a href="{{ url_for('index') }}">
+            <img src="{{ url_for('static', filename='css/images/logo.png') }}" alt="Healthcare Portal Logo" width="100" height="125">
+        </a>
+        <h1>AI Diabetes and Heart Disease Management System</h1>
+    </div>
+    <nav class="main-nav" aria-label="Main navigation">
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('contact_bp.contact') }}">Contact Us</a>
+
+        {% if 'username' in session and session['role'] == 'doctor' %}
+        <a href="{{ url_for('doctor_dashboard_bp.doctor_dashboard') }}">Doctor Dashboard</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+        {% else %}
+
+            <a href="{{ url_for('doctor_login_bp.doctor_login') }}">Doctor Login</a>
+        {% endif %}
+    </nav>
+</header>
+
+<main class="container">
+    <section class="form-section">
+        <h2 class="form-title">Enter Your Details</h2>
+
+        <form action="{{ url_for('dia_predict_bp.dia_step1') }}" method="post" class="details-form">
+            <label for="first-name">First Name:</label>
+            <input type="text" id="first-name" name="first-name" required>
+
+            <label for="middle-name">Middle Name:</label>
+            <input type="text" id="middle-name" name="middle-name">
+
+            <label for="last-name">Last Name:</label>
+            <input type="text" id="last-name" name="last-name" required>
+
+            <label>Gender:</label>
+            <div class="radio-group">
+                <label><input type="radio" name="gender" value="Male" required> Male</label>
+                <label><input type="radio" name="gender" value="Female" required> Female</label>
+            </div>
+
+            <label for="age">Age:</label>
+            <input type="number" id="age" name="age" min="1" max="100" required>
+
+            <label for="phone">Phone Number:</label>
+            <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" required>
+
+            <label for="email">Email ID:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="location">Location of Residence:</label>
+            <input type="text" id="location" name="location" required>
+
+            <label for="city">City/Town/Suburb:</label>
+            <input type="text" id="city" name="city" required>
+
+            <label for="district">District:</label>
+            <input type="text" id="district" name="district" required>
+
+            <label for="state">State:</label>
+            <input type="text" id="state" name="state" required>
+
+            <div class="button-center">
+                <button type="button" class="location-btn" onclick="getLocation()">Get Location</button>
+            </div>
+
+            <label for="latitude">Latitude:</label>
+            <input type="text" id="latitude" name="latitude" readonly>
+
+            <label for="longitude">Longitude:</label>
+            <input type="text" id="longitude" name="longitude" readonly>
+
+            <div class="button-center">
+                <input type="submit" value="Submit" class="btn submit-btn">
+            </div>
+        </form>
+    </section>
+</main>
+
+<footer class="main-footer">
+    <p>&copy; 2025 CarDia. All Rights Reserved.</p>
+    <p><a>Terms & Conditions</a></p>
+</footer>
+
+{% include 'chatbot.html' %}
+
+</body>
+</html>

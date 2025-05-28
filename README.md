@@ -96,21 +96,22 @@ Figure 5: Diabetes Prediction - Final
 ![Heart Disease (Step 1) Prediction 2](screenshots/Heart_Disease_Step_1_Prediction_2.jpeg)
 ![Heart Disease (Step 1) Prediction 3](screenshots/Heart_Disease_Step_1_Prediction_3.jpeg)
 <p align="center">
-Figure 6: Heart Disease - Step 1
+Figure 6: Heart Disease Prediction - Step 1
 </p>
 
 ![Heart Disease (Step 2) Prediction 1](screenshots/Heart_Disease_Step_2_Prediction_1.jpeg)
 ![Heart Disease (Step 2) Prediction 2](screenshots/Heart_Disease_Step_2_Prediction_2.jpeg)
 ![Heart Disease (Step 2) Prediction 3](screenshots/Heart_Disease_Step_2_Prediction_3.jpeg)
 <p align="center">
-Figure 6: Heart Disease - Step 2
+Figure 6: Heart Disease Prediction - Step 2
 </p>
 
-![Heart Disease (Final) Prediction 1](screenshots/Heart_Disease_Final_Prediction_1.jpeg)
-![Heart Disease (Final) Prediction 2](screenshots/Heart_Disease_Final_Prediction_2.jpeg)
-![Heart Disease (Final) Prediction 3](screenshots/Heart_Disease_Final_Prediction_3.jpeg)
+![Heart Disease (Final) 1](screenshots/Heart_Disease_Final_1.jpeg)
+![Heart Disease (Final) 2](screenshots/Heart_Disease_Final_2.jpeg)
+![Heart Disease (Final) 3](screenshots/Heart_Disease_Final_3.jpeg)
+![Heart Disease (Final) 4](screenshots/Heart_Disease_Final_4.jpeg)
 <p align="center">
-Figure 7: Heart Disease - Final
+Figure 7: Heart Disease Prediction - Final
 </p>
 
 ---

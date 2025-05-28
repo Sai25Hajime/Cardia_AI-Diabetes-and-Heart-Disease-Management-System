@@ -50,7 +50,7 @@ The system utilizes machine learning models to analyze medical parameters and of
 **1) Home Page**
 ![Home_Page](screenshots/Home_Page.jpeg)
 <p align="center">
-Figure 1: Home Page
+<b>Figure 1: Home Page</b>
 </p>
 
 ---
@@ -61,7 +61,7 @@ Figure 1: Home Page
 ![Doctor Registration 3](screenshots/Doctor_Registration_3.jpeg)
 ![Doctor Registration 4](screenshots/Doctor_Registration_4.jpeg)
 <p align="center">
-Figure 2: Doctor Registration
+<b>Figure 2: Doctor Registration</b>
 </p>
 
 ---
@@ -71,14 +71,14 @@ Figure 2: Doctor Registration
 ![Diabetes (Step 1) Prediction 2](screenshots/Diabetes_Step_1_Prediction_2.jpeg)
 ![Diabetes (Step 1) Prediction 3](screenshots/Diabetes_Step_1_Prediction_3.jpeg)
 <p align="center">
-Figure 3: Diabetes Prediction - Step 1
+<b>Figure 3: Diabetes Prediction - Step 1</b>
 </p>
 
 ![Diabetes (Step 2) Prediction 1](screenshots/Diabetes_Step_2_Prediction_1.jpeg)
 ![Diabetes (Step 2) Prediction 2](screenshots/Diabetes_Step_2_Prediction_2.jpeg)
 ![Diabetes (Step 2) Prediction 3](screenshots/Diabetes_Step_2_Prediction_3.jpeg)
 <p align="center">
-Figure 4: Diabetes Prediction - Step 2
+<b>Figure 4: Diabetes Prediction - Step 2</b>
 </p>
 
 ![Diabetes (Final) Prediction 1](screenshots/Diabetes_Final_Prediction_1.jpeg)
@@ -86,7 +86,7 @@ Figure 4: Diabetes Prediction - Step 2
 ![Diabetes (Final) Prediction 3](screenshots/Diabetes_Final_Prediction_3.jpeg)
 ![Diabetes (Final) Prediction 4](screenshots/Diabetes_Final_Prediction_4.jpeg)
 <p align="center">
-Figure 5: Diabetes Prediction - Final
+<b>Figure 5: Diabetes Prediction - Final</b>
 </p>
 
 ---
@@ -96,14 +96,14 @@ Figure 5: Diabetes Prediction - Final
 ![Heart Disease (Step 1) Prediction 2](screenshots/Heart_Disease_Step_1_Prediction_2.jpeg)
 ![Heart Disease (Step 1) Prediction 3](screenshots/Heart_Disease_Step_1_Prediction_3.jpeg)
 <p align="center">
-Figure 6: Heart Disease Prediction - Step 1
+<b>Figure 6: Heart Disease Prediction - Step 1</b>
 </p>
 
 ![Heart Disease (Step 2) Prediction 1](screenshots/Heart_Disease_Step_2_Prediction_1.jpeg)
 ![Heart Disease (Step 2) Prediction 2](screenshots/Heart_Disease_Step_2_Prediction_2.jpeg)
 ![Heart Disease (Step 2) Prediction 3](screenshots/Heart_Disease_Step_2_Prediction_3.jpeg)
 <p align="center">
-Figure 6: Heart Disease Prediction - Step 2
+<b>Figure 7: Heart Disease Prediction - Step 2</b>
 </p>
 
 ![Heart Disease (Final) 1](screenshots/Heart_Disease_Final_1.jpeg)
@@ -111,7 +111,7 @@ Figure 6: Heart Disease Prediction - Step 2
 ![Heart Disease (Final) 3](screenshots/Heart_Disease_Final_3.jpeg)
 ![Heart Disease (Final) 4](screenshots/Heart_Disease_Final_4.jpeg)
 <p align="center">
-Figure 7: Heart Disease Prediction - Final
+<b>Figure 8: Heart Disease Prediction - Final</b>
 </p>
 
 ---
@@ -120,7 +120,7 @@ Figure 7: Heart Disease Prediction - Final
 ![Doctor Recommendation 1.jpeg](screenshots/Doctor_Recommendation_1.jpeg)
 ![Doctor Recommendation 2.jpeg](screenshots/Doctor_Recommendation_2.jpeg)
 <p align="center">
-Figure 8: Doctor Recommendation
+<b>Figure 9: Doctor Recommendation</b>
 </p>
 
 ---
@@ -131,7 +131,7 @@ Figure 8: Doctor Recommendation
 ![Doctor Appointment 3.jpeg](screenshots/Doctor_Appointment_3.jpeg)
 ![Doctor Appointment 4.jpeg](screenshots/Doctor_Appointment_4.jpeg)
 <p align="center">
-Figure 8: Doctor Appointment
+<b>Figure 10: Doctor Appointment</b>
 </p>
 
 ---
@@ -139,7 +139,7 @@ Figure 8: Doctor Appointment
 **7) Doctor Login**
 ![Doctor Login](screenshots/Doctor_Login.jpeg)
 <p align="center">
-Figure 9: Doctor Login
+<b>Figure 11: Doctor Login</b>
 </p>
 
 ---
@@ -147,7 +147,7 @@ Figure 9: Doctor Login
 **8) Doctor Dashboard**
 ![Doctor Dashboard](screenshots/Doctor_Dashboard.jpeg)
 <p align="center">
-Figure 10: Doctor Dashboard
+<b>Figure 12: Doctor Dashboard</b>
 </p>
 
 ---
@@ -155,7 +155,7 @@ Figure 10: Doctor Dashboard
 **9) Contact Form**
 ![Contact Form](screenshots/Contact_Form.jpeg)
 <p align="center">
-Figure 10: Contact Form
+<b>Figure 13: Contact Form</b>
 </p>
 
 ---
@@ -165,7 +165,7 @@ Figure 10: Contact Form
 ![AI Assistant 2](screenshots/AI_Assistant_2.jpeg)
 ![AI Assistant 3](screenshots/AI_Assistant_3.jpeg)
 <p align="center">
-Figure 11: Chatbot (AI Assistant)
+<b>Figure 14: Chatbot (AI Assistant)</b>
 </p>
 
 ---

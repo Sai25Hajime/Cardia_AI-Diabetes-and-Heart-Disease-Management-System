@@ -135,19 +135,14 @@ Figure 9: Doctor Login
 Figure 10: Doctor Dashboard
 </p>
 
-**9) Doctor Dashboard**
-![Doctor Dashboard](screenshots/Doctor_Dashboard.jpeg)
-<p align="center">
-Figure 10: Doctor Dashboard
-</p>
 
-**10) Contact Form**
+**9) Contact Form**
 ![Contact Form](screenshots/Contact_Form.jpeg)
 <p align="center">
 Figure 10: Contact Form
 </p>
 
-**11) Chatbot (AI Assistant)**
+**10) Chatbot (AI Assistant)**
 ![Contact Form](screenshots/AI_Assistant_3.jpeg)
 <p align="center">
 Figure 11: Chatbot (AI Assistant)

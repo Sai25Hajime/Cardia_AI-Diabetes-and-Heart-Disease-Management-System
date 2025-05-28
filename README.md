@@ -52,7 +52,6 @@ Add relevant images/screenshots of the project here.
 Figure 1: Home Page
 </p>
 
-
 ![Doctor Registration 1](screenshots/Doctor_Registration_1.jpeg)
 
 ![Doctor Registration 2](screenshots/Doctor_Registration_2.jpeg)
@@ -63,6 +62,8 @@ Figure 1: Home Page
 <p align="center">
 Figure 2: Doctor Registration
 </p>
+
+![Diabetes (Step 1) Prediction 1](screenshots/Diabetes_(Step 1)_Prediction_1.jpeg)
 
 ---
 

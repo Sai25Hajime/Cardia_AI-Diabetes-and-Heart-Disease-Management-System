@@ -53,13 +53,13 @@ Figure 1: Home Page
 </p>
 
 
-![Doctor Registration 1](screenshots/Doctor%Registration%1.jpeg)
+![Doctor Registration 1](screenshots/Doctor_Registration_1.jpeg)
 
-![Doctor Registration 2](screenshots/Doctor%Registration%2.jpeg)
+![Doctor Registration 2](screenshots/Doctor_Registration_2.jpeg)
 
-![Doctor Registration 3](screenshots/Doctor%Registration%3.jpeg)
+![Doctor Registration 3](screenshots/Doctor_Registration_3.jpeg)
 
-![Doctor Registration 4](screenshots/Doctor%Registration%4.jpeg)
+![Doctor Registration 4](screenshots/Doctor_Registration_4.jpeg)
 <p align="center">
 Figure 2: Doctor Registration
 </p>

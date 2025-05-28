@@ -161,7 +161,9 @@ Figure 10: Contact Form
 ---
 
 **10) Chatbot (AI Assistant)**
-![Contact Form](screenshots/AI_Assistant_3.jpeg)
+![AI Assistant 1](screenshots/AI_Assistant_1.jpeg)
+![AI Assistant 2](screenshots/AI_Assistant_2.jpeg)
+![AI Assistant 3](screenshots/AI_Assistant_3.jpeg)
 <p align="center">
 Figure 11: Chatbot (AI Assistant)
 </p>

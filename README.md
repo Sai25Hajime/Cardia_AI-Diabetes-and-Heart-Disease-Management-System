@@ -63,7 +63,7 @@ Figure 1: Home Page
 Figure 2: Doctor Registration
 </p>
 
-![Diabetes (Step 1) Prediction 1](screenshots/Diabetes_(Step 1)_Prediction_1.jpeg)
+![Diabetes (Step 1) Prediction 1](screenshots/Diabetes_Step_1_Prediction_1.jpeg)
 
 ---
 

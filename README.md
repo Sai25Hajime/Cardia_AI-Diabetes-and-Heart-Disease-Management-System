@@ -49,7 +49,7 @@ Add relevant images/screenshots of the project here.
 
 ---
 
-# 🚀 Installation & Setup
+# 🚀 Installation & Local Setup
 1. Clone the repository:
    ```bash
    git clone https://github.com/Sai25Hajime/Cardia_AI-Diabetes-and-Heart-Disease-Management-System.git

@@ -45,7 +45,8 @@ The system utilizes machine learning models to analyze medical parameters and of
 ---
 
 # 📸 Screenshots
-Add relevant images/screenshots of the project here.
+
+
 **1) Home Page**
 ![Home_Page](screenshots/Home_Page.jpeg)
 <p align="center">

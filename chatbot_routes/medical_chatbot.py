@@ -2,6 +2,9 @@ from flask import Blueprint, render_template, session, redirect, url_for, reques
 
 chatbot_bp = Blueprint('chatbot_bp', __name__)
 
+# -----------------------------------------
+# Mapping of diseases to their symptoms
+# -----------------------------------------
 disease_symptom_map = {
     'Common Cold': ['cough', 'sore throat', 'runny nose', 'sneezing', 'mild fever'],
     'Flu': ['fever', 'chills', 'muscle aches', 'fatigue', 'cough'],
@@ -35,6 +38,9 @@ disease_symptom_map = {
     'Anxiety': ['nervousness', 'restlessness', 'rapid heartbeat', 'sweating', 'trouble concentrating'],
 }
 
+# -----------------------------------------
+# Mapping of symptoms to home remedies
+# -----------------------------------------
 remedy_map = {
     'cough': 'Drink warm fluids like honey-lemon tea. Use a humidifier.',
     'sore throat': 'Gargle with warm salt water. Drink warm liquids.',
@@ -88,7 +94,6 @@ remedy_map = {
     'weight loss': 'Eat frequent, nutritious meals.',
     'rapid heartbeat': 'Practice deep breathing and relaxation.',
     'nervousness': 'Practice relaxation techniques.',
-    'sweating': 'Stay cool and hydrated.',
     'tremor': 'Rest and avoid caffeine.',
     'swollen glands': 'Apply a warm compress and rest.',
     'difficulty swallowing': 'Eat soft foods and drink warm liquids.',
@@ -109,55 +114,59 @@ remedy_map = {
     'trouble concentrating': 'Take breaks and rest your mind.',
 }
 
-
+# -----------------------------------------
+# Utility: Match user symptoms to diseases
+# -----------------------------------------
 def get_possible_diseases(user_symptoms):
-    matches = {}
-    for disease, symptoms in disease_symptom_map.items():
-        match_count = len(set(user_symptoms) & set(symptoms))
-        if match_count > 0:
-            matches[disease] = match_count
-    # Sort diseases by number of matching symptoms (descending)
-    sorted_matches = sorted(matches.items(), key=lambda x: x[1], reverse=True)
-    return [d[0] for d in sorted_matches]
+    matches = {
+        disease: len(set(user_symptoms) & set(symptoms))
+        for disease, symptoms in disease_symptom_map.items()
+        if len(set(user_symptoms) & set(symptoms)) > 0
+    }
+    return [disease for disease, _ in sorted(matches.items(), key=lambda x: x[1], reverse=True)]
 
-
+# -----------------------------------------
+# Utility: Get remedies for entered symptoms
+# -----------------------------------------
 def get_remedies(user_symptoms):
-    remedies = {}
-    for symptom in user_symptoms:
-        remedy = remedy_map.get(symptom)
-        if remedy:
-            remedies[symptom] = remedy
-    return remedies
+    return {symptom: remedy_map[symptom] for symptom in user_symptoms if symptom in remedy_map}
 
-
+# -----------------------------------------
+# Route: Process symptoms and respond with possible diseases and remedies
+# -----------------------------------------
 @chatbot_bp.route('/process_symptoms', methods=['POST'])
 def process_symptoms():
-    symptoms = request.get_json(force=True)
-    symptoms = symptoms.get('symptoms')
-    
-    symptoms = [s.strip().lower() for s in symptoms.split(',') if s.strip()]
+    data = request.get_json(force=True)
+    symptom_input = data.get('symptoms', '')
+    symptoms = [s.strip().lower() for s in symptom_input.split(',') if s.strip()]
 
     if not symptoms:
-        return jsonify({'disease_detected': 'No symptoms entered. Please try again.', 'remedy_provided': ''})
+        return jsonify({
+            'disease_detected': 'No symptoms entered. Please try again.',
+            'remedy_provided': ''
+        })
 
-    # Disease Suggestion
+    # Get matched diseases
     possible_diseases = get_possible_diseases(symptoms)
-    
-    if possible_diseases:
-        disease_list = ""
-        for disease in possible_diseases:
-            disease_list += f"{disease}\n"
-    else:
-        return jsonify({'disease_detected': "No match available", 'remedy_provided': 'Unavailable'})
+    if not possible_diseases:
+        return jsonify({
+            'disease_detected': 'No match available',
+            'remedy_provided': 'Unavailable'
+        })
 
-    # Remedies
+    # Get remedies
     remedies = get_remedies(symptoms)
-    
-    if remedies:
-        remedy_list = ""
-        for symptom, remedy in remedies.items():
-            remedy_list += f"{remedy}\n\n"
-    else:
-        return jsonify({'disease_detected': "Unavailable", 'remedy_provided': 'No match available'})
+    if not remedies:
+        return jsonify({
+            'disease_detected': 'Unavailable',
+            'remedy_provided': 'No remedy found'
+        })
 
-    return jsonify({'disease_detected': disease_list, 'remedy_provided': remedy_list})
+    # Format outputs
+    disease_list = '\n'.join(possible_diseases)
+    remedy_list = '\n\n'.join([f"{remedy}" for remedy in remedies.values()])
+
+    return jsonify({
+        'disease_detected': disease_list,
+        'remedy_provided': remedy_list
+    })
